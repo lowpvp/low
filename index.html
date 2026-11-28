@@ -196,7 +196,7 @@
 
           <div class="px-3.5 py-2.5 rounded-lg bg-azure-950/80 border border-azure-500/35 text-center shrink-0 min-w-[96px]">
             <div class="text-[10px] text-azure-400 font-semibold">عدد الضغطات</div>
-            <div id="gateReactionCount" class="font-mono text-base sm:text-lg font-extrabold text-white" dir="ltr">1,428</div>
+            <div id="gateReactionCount" class="font-mono text-base sm:text-lg font-extrabold text-white" dir="ltr">0</div>
           </div>
         </div>
 
@@ -273,7 +273,7 @@
           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-azure-950/80 border border-azure-500/40 text-xs font-mono font-bold text-azure-300 hover:bg-azure-950 transition"
         >
           <span>🔥</span>
-          <span id="navReactionCount" dir="ltr">1,428</span>
+          <span id="navReactionCount" dir="ltr">0</span>
         </button>
 
         <div class="flex items-center rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs sm:text-sm font-semibold transition overflow-hidden">
@@ -362,10 +362,10 @@
             </div>
 
             <div class="flex items-center justify-between bg-abyss-900 border border-abyss-700 rounded-lg px-3 py-2 gap-2">
-              <code class="font-mono text-xs sm:text-sm text-slate-200 select-all truncate" dir="ltr">connect cfx.re/join/low</code>
+              <code class="font-mono text-xs sm:text-sm text-slate-200 select-all truncate" dir="ltr">connect qqa9zd9</code>
               <button
                 type="button"
-                onclick="copyText('connect cfx.re/join/low', 'تم نسخ أمر الدخول connect cfx.re/join/low')"
+                onclick="copyText('connect qqa9zd9', 'تم نسخ أمر الدخول connect qqa9zd9')"
                 class="text-xs bg-azure-500/15 hover:bg-azure-500 text-azure-300 hover:text-white border border-azure-500/30 px-2.5 py-1 rounded transition font-bold shrink-0"
               >
                 نسخ
@@ -395,7 +395,7 @@
           </div>
           <div class="bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
             <div class="text-xs text-slate-400">عدد ضغطات الرياكشن</div>
-            <div id="statReactionCount" class="font-mono text-sm sm:text-base font-bold text-azure-400 mt-0.5" dir="ltr">1,428 🔥</div>
+            <div id="statReactionCount" class="font-mono text-sm sm:text-base font-bold text-azure-400 mt-0.5" dir="ltr">0 🔥</div>
           </div>
           <div class="col-span-2 sm:col-span-1 bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
             <div class="text-xs text-slate-400">عدد القوانين</div>
@@ -678,12 +678,12 @@
     const DISCORD_WEBHOOK_URL =
       'https://canary.discord.com/api/webhooks/1576236658389684386/f6_bDGpaeALCV6IcwSGsqNzaxBHPGvY6OGodsMejE8pZCWzJiHla18QtclcE5cG6Rydm';
 
-    const BASELINE_COUNT = 1428;
+    const BASELINE_COUNT = 0;
 
     function loadReactionCount() {
       try {
         const saved = parseInt(localStorage.getItem('low_fight_reaction_count') || String(BASELINE_COUNT), 10);
-        return Number.isFinite(saved) && saved >= BASELINE_COUNT ? saved : BASELINE_COUNT;
+        return Number.isFinite(saved) && saved >= 0 ? saved : BASELINE_COUNT;
       } catch (_) {
         return BASELINE_COUNT;
       }
@@ -1202,6 +1202,3 @@
   </script>
 </body>
 </html>
-```[cite: 1, 3]
-
-ملاحظة أمان بسيطة: رابط الـ `DISCORD_WEBHOOK_URL` موجود في الكود كما في ملفك، وإذا أردت حماية الرابط من الظهور في المتصفح يفضل نقله إلى سيرفر وسيط أو Cloudflare Worker قبل النشر النهائي[cite: 1].
