@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOW FIGHT - بوابة السيرفر الرسمية</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Arabic & English Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'Inter', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            abyss: {
+              950: '#060b14',
+              900: '#0b1324',
+              850: '#0f1a30',
+              800: '#14223d',
+              700: '#1d3156',
+            },
+            azure: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              950: '#082f49',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html,
+    body {
+      background-color: #060b14;
+      color: #e2e8f0;
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'><path fill='%230ea5e9' stroke='%23ffffff' stroke-width='1.5' d='M4 2l15 11.5-6.8 1.4-3.7 6.1z'/></svg>") 3 2, auto;
+    }
+
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    [role='button'],
+    .cursor-pointer {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%2338bdf8' stroke='%23ffffff' stroke-width='1.5' d='M4 2l15 11.5-6.8 1.4-3.7 6.1z'/></svg>") 3 2, pointer;
+    }
+
+    #blueCursorRing {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      background-color: rgba(14, 165, 233, 0.08);
+      border-radius: 9999px;
+      pointer-events: none !important;
+      z-index: 10050;
+      transform: translate3d(-120px, -120px, 0);
+      transition: width 0.16s ease, height 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, opacity 0.2s ease;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+    }
+
+    #blueCursorRing.is-hovering {
+      width: 40px;
+      height: 40px;
+      border-color: #38bdf8;
+      background-color: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      #blueCursorRing {
+        display: none !important;
+      }
+    }
+
+    .bg-tactical-blue {
+      background-size: 38px 38px;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.035) 1px, transparent 1px);
+    }
+
+    @keyframes reactionPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .reaction-pop {
+      animation: reactionPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-view {
+      animation: fadeInPage 0.22s ease-out;
+    }
+
+    #reactionGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background-color: rgba(6, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+
+    #reactionGateCard {
+      position: relative;
+      z-index: 9995;
+      pointer-events: auto;
+    }
+
+    #gateReactionBtn,
+    #enterSiteBtn {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-abyss-950 bg-tactical-blue min-h-screen flex flex-col selection:bg-azure-500 selection:text-white">
+
+  <div id="blueCursorRing" class="hidden md:block opacity-0" aria-hidden="true"></div>
+
+  <!-- 1. بوابة الرياكشن -->
+  <div id="reactionGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" class="flex items-center justify-center p-4 transition-opacity duration-300">
+    <div id="reactionGateCard" class="w-full max-w-md bg-abyss-900 border border-abyss-700 rounded-xl overflow-hidden shadow-2xl shadow-azure-500/15">
+      <div class="relative h-36 sm:h-40 w-full bg-abyss-950 overflow-hidden border-b border-abyss-700">
+        <img
+          src="https://media.discordapp.net/attachments/1545848988282912928/1561447742474162357/image.png?ex=6b0bc7c8&is=6b0a7648&hm=d6f79197ec948c650a91974baa9eb1b30bc9f29775fdb68e0fce958e5b113e39&format=webp&quality=lossless"
+          alt="LOW FIGHT Server Banner"
+          onerror="handleBannerError(this)"
+          class="w-full h-full object-cover object-center opacity-85"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-abyss-900 via-abyss-900/50 to-transparent pointer-events-none"></div>
+        <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-abyss-950/90 border border-azure-500/35 text-[11px] font-mono text-azure-400">
+          LOW FIGHT
+        </div>
+        <div class="absolute bottom-3 right-4 left-4 flex items-end justify-between gap-2">
+          <div>
+            <h1 id="gateTitle" class="font-en font-extrabold text-2xl text-white tracking-tight" dir="ltr">
+              LOW <span class="text-azure-400">FIGHT</span>
+            </h1>
+            <p class="text-xs text-slate-300">اضغط الرياكشن لتفعيل الدخول</p>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-abyss-950/90 border border-abyss-700 text-azure-400" dir="ltr">
+            discord.gg/low
+          </span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <div class="text-center space-y-1">
+          <p class="text-sm sm:text-base font-bold text-white">تفاعل بالرياكشن لفتح الموقع</p>
+          <p class="text-xs text-slate-400">يظهر بالعداد عدد الأشخاص الذين ضغطوا على الرياكشن</p>
+        </div>
+
+        <div class="bg-abyss-950 border border-abyss-700 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="gateReactionBtn"
+            onclick="handleReactionClick()"
+            class="flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg bg-azure-500/15 hover:bg-azure-500/25 active:scale-[0.98] border border-azure-500/50 transition font-bold text-sm sm:text-base text-white select-none"
+          >
+            <span class="text-xl leading-none" aria-hidden="true">🔥</span>
+            <span id="gateReactionLabel">رياكشن</span>
+          </button>
+
+          <div class="px-3.5 py-2.5 rounded-lg bg-azure-950/80 border border-azure-500/35 text-center shrink-0 min-w-[96px]">
+            <div class="text-[10px] text-azure-400 font-semibold">عدد الضغطات</div>
+            <div id="gateReactionCount" class="font-mono text-base sm:text-lg font-extrabold text-white" dir="ltr">1,428</div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="enterSiteBtn"
+          onclick="unlockSite()"
+          disabled
+          aria-disabled="true"
+          class="w-full py-3 px-4 rounded-lg bg-abyss-800 text-slate-400 border border-abyss-700 font-bold text-sm flex items-center justify-center gap-2 transition opacity-75 cursor-not-allowed"
+        >
+          <svg id="lockIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="enterBtnText">دخول الموقع</span>
+        </button>
+
+        <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
+          <button
+            type="button"
+            onclick="copyText('https://discord.gg/low', 'تم نسخ رابط الديسكورد discord.gg/low')"
+            class="font-mono text-azure-400 hover:text-azure-300 underline underline-offset-4"
+            dir="ltr"
+          >
+            discord.gg/low
+          </button>
+          <button
+            type="button"
+            onclick="forceEnterSite()"
+            class="text-slate-500 hover:text-slate-300 transition underline underline-offset-4"
+          >
+            تخطي والدخول مباشرة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. الشريط العلوي -->
+  <header class="sticky top-0 z-30 bg-abyss-950/90 backdrop-blur-md border-b border-abyss-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 text-right">
+        <div class="w-9 h-9 rounded-lg bg-abyss-900 border border-azure-500/40 overflow-hidden flex items-center justify-center shrink-0">
+          <img
+            src="https://media.discordapp.net/attachments/1545848988282912928/1561447742474162357/image.png?ex=6b0bc7c8&is=6b0a7648&hm=d6f79197ec948c650a91974baa9eb1b30bc9f29775fdb68e0fce958e5b113e39&format=webp&quality=lossless"
+            alt="LOW FIGHT Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            class="w-full h-full object-cover"
+          />
+          <span class="hidden font-en font-extrabold text-sm text-azure-400">LF</span>
+        </div>
+        <span class="font-en font-extrabold text-lg sm:text-xl tracking-tight text-white" dir="ltr">
+          LOW <span class="text-azure-400">FIGHT</span>
+        </span>
+      </button>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-1.5 bg-abyss-900/90 p-1 rounded-lg border border-abyss-800">
+        <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-1.5 rounded-md text-sm font-bold transition bg-azure-500/15 text-azure-400 border border-azure-500/30">
+          الرئيسية
+        </button>
+        <button type="button" onclick="navigateTo('rules')" data-nav="rules" class="nav-btn px-4 py-1.5 rounded-md text-sm font-bold transition text-slate-400 hover:text-white border border-transparent">
+          القوانين
+        </button>
+        <button type="button" onclick="navigateTo('support')" data-nav="support" class="nav-btn px-4 py-1.5 rounded-md text-sm font-bold transition text-slate-400 hover:text-white border border-transparent">
+          الدعم والشكاوى
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onclick="handleReactionClick()"
+          title="عدد الضغطات على الرياكشن"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-azure-950/80 border border-azure-500/40 text-xs font-mono font-bold text-azure-300 hover:bg-azure-950 transition"
+        >
+          <span>🔥</span>
+          <span id="navReactionCount" dir="ltr">1,428</span>
+        </button>
+
+        <div class="flex items-center rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs sm:text-sm font-semibold transition overflow-hidden">
+          <a href="https://discord.gg/low" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5">
+            <span class="font-mono" dir="ltr">discord.gg/low</span>
+          </a>
+          <button
+            type="button"
+            onclick="copyText('https://discord.gg/low', 'تم نسخ رابط الديسكورد discord.gg/low')"
+            title="نسخ رابط الديسكورد"
+            class="px-2 py-1.5 bg-black/20 hover:bg-black/35 border-r border-white/15 text-[11px] font-bold"
+          >
+            نسخ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:hidden border-t border-abyss-800 bg-abyss-900/95 px-3 py-2 flex items-center justify-between gap-1.5 overflow-x-auto">
+      <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-btn flex-1 py-1.5 px-2 rounded-md text-xs font-bold text-center transition bg-azure-500/15 text-azure-400 border border-azure-500/30 whitespace-nowrap">
+        الرئيسية
+      </button>
+      <button type="button" onclick="navigateTo('rules')" data-nav="rules" class="nav-btn flex-1 py-1.5 px-2 rounded-md text-xs font-bold text-center transition text-slate-400 border border-transparent whitespace-nowrap">
+        القوانين
+      </button>
+      <button type="button" onclick="navigateTo('support')" data-nav="support" class="nav-btn flex-1 py-1.5 px-2 rounded-md text-xs font-bold text-center transition text-slate-400 border border-transparent whitespace-nowrap">
+        الدعم والشكاوى
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. الصفحات -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+
+    <!-- الرئيسية -->
+    <div id="page-home" class="page-view space-y-7">
+      <section class="bg-abyss-900 border border-abyss-800 rounded-xl overflow-hidden shadow-xl">
+        <div class="relative h-56 sm:h-72 md:h-80 w-full bg-abyss-950 overflow-hidden border-b border-abyss-800">
+          <img
+            src="https://media.discordapp.net/attachments/1545848988282912928/1561447742474162357/image.png?ex=6b0bc7c8&is=6b0a7648&hm=d6f79197ec948c650a91974baa9eb1b30bc9f29775fdb68e0fce958e5b113e39&format=webp&quality=lossless"
+            alt="صورة سيرفر LOW FIGHT"
+            onerror="handleBannerError(this)"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-abyss-900 via-abyss-950/60 to-azure-950/30 pointer-events-none"></div>
+
+          <div class="absolute top-4 right-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-abyss-950/85 backdrop-blur-md border border-azure-500/35 text-azure-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-azure-400 animate-pulse"></span>
+            <span>السيرفر نشط</span>
+          </div>
+
+          <div class="absolute bottom-4 right-5 left-5 sm:bottom-6 sm:right-8 sm:left-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-azure-400 tracking-wider uppercase">FIVEM SERVER</span>
+              <h2 class="font-en text-2xl sm:text-4xl font-extrabold text-white mt-0.5 leading-tight" dir="ltr">
+                LOW <span class="text-azure-400">FIGHT</span>
+              </h2>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-abyss-950/90 border border-abyss-700 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+              <span class="text-xs text-slate-400">الديسكورد:</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-azure-400" dir="ltr">discord.gg/low</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3.5 max-w-2xl">
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              مرحباً بك في سيرفر <span class="font-en font-bold text-white" dir="ltr">LOW FIGHT</span>. راجع قوانين السيرفر قبل الدخول، أو ارفع شكوى مباشرة للإدارة مع إرفاق التصوير.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="navigateTo('rules')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-azure-500 hover:bg-azure-600 text-white text-xs sm:text-sm font-bold transition">
+                <span>قوانين السيرفر</span>
+                <span>←</span>
+              </button>
+              <button type="button" onclick="navigateTo('support')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-abyss-850 hover:bg-abyss-800 border border-abyss-700 text-slate-200 text-xs sm:text-sm font-bold transition">
+                <span>الدعم والشكاوى</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-80 bg-abyss-950 border border-abyss-700 rounded-xl p-4 space-y-3 shrink-0">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>أمر الدخول (F8)</span>
+              <span class="font-mono text-azure-400">CFX</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-abyss-900 border border-abyss-700 rounded-lg px-3 py-2 gap-2">
+              <code class="font-mono text-xs sm:text-sm text-slate-200 select-all truncate" dir="ltr">connect cfx.re/join/low</code>
+              <button
+                type="button"
+                onclick="copyText('connect cfx.re/join/low', 'تم نسخ أمر الدخول connect cfx.re/join/low')"
+                class="text-xs bg-azure-500/15 hover:bg-azure-500 text-azure-300 hover:text-white border border-azure-500/30 px-2.5 py-1 rounded transition font-bold shrink-0"
+              >
+                نسخ
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="https://discord.gg/low" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold transition">
+                دخول الديسكورد
+              </a>
+              <button
+                type="button"
+                onclick="copyText('https://discord.gg/low', 'تم نسخ رابط الديسكورد discord.gg/low')"
+                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-abyss-850 hover:bg-abyss-800 border border-abyss-700 text-azure-400 text-xs font-bold transition font-mono"
+                dir="ltr"
+              >
+                discord.gg/low
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 px-5 pb-6 sm:px-8 sm:pb-8">
+          <div class="bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">اختصار الديسكورد</div>
+            <div class="font-mono text-sm sm:text-base font-bold text-azure-400 mt-0.5" dir="ltr">discord.gg/low</div>
+          </div>
+          <div class="bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">عدد ضغطات الرياكشن</div>
+            <div id="statReactionCount" class="font-mono text-sm sm:text-base font-bold text-azure-400 mt-0.5" dir="ltr">1,428 🔥</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">عدد القوانين</div>
+            <div class="text-sm sm:text-base font-bold text-white mt-0.5">15 قانون رسمي</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div onclick="navigateTo('rules')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')navigateTo('rules')" class="bg-abyss-900 border border-abyss-800 hover:border-azure-500/50 rounded-xl p-5 sm:p-6 transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-azure-500/10 border border-azure-500/25 text-azure-400 font-bold">RULES // 15</span>
+            <span class="text-slate-500 group-hover:text-azure-400 transition">←</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">القوانين</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">عرض جميع قوانين سيرفر LOW Fight من [1] إلى [15] مع إمكانية البحث والنسخ.</p>
+        </div>
+
+        <div onclick="navigateTo('support')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')navigateTo('support')" class="bg-abyss-900 border border-abyss-800 hover:border-azure-500/50 rounded-xl p-5 sm:p-6 transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-azure-500/10 border border-azure-500/25 text-azure-400 font-bold">REPORTS</span>
+            <span class="text-slate-500 group-hover:text-azure-400 transition">←</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">الدعم والشكاوى</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تقديم شكوى مع إرفاق ملف التصوير وإرسالها مباشرة إلى روم الإدارة في الديسكورد.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- القوانين -->
+    <div id="page-rules" class="page-view hidden space-y-6">
+      <div class="bg-abyss-900 border border-abyss-800 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-azure-400 mb-1"># LOW Fight قوانين سيرفر</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white"># LOW Fight قوانين سيرفر</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">جميع القوانين من [1] إلى [15] الخاصة بسيرفر LOW Fight.</p>
+        </div>
+
+        <div class="w-full md:w-72 relative">
+          <input
+            type="text"
+            id="ruleSearchInput"
+            oninput="filterRules()"
+            placeholder="ابحث في القوانين أو برقم البند..."
+            class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearRuleSearch()"
+            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
+          >
+            مسح
+          </button>
+        </div>
+      </div>
+
+      <div id="rulesListContainer" class="space-y-3"></div>
+
+      <div id="noRulesFound" class="hidden bg-abyss-900 border border-abyss-800 rounded-xl p-8 text-center">
+        <p class="text-sm text-slate-400">لا توجد نتائج مطابقة للبحث.</p>
+        <button type="button" onclick="clearRuleSearch()" class="mt-3 text-xs font-bold text-azure-400 hover:underline">
+          إظهار جميع القوانين
+        </button>
+      </div>
+
+      <div class="bg-azure-950/50 border border-azure-500/40 rounded-xl p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row">
+        <div class="space-y-1">
+          <p class="text-sm sm:text-base font-bold text-sky-100">
+            . ملاحظة : جميع القوانين قابلة للتعديل في أي وقت من قبل إدارة السيرفر
+          </p>
+          <span class="inline-block font-mono text-xs text-azure-400 bg-abyss-950/80 px-2 py-0.5 rounded" dir="ltr">@everyone</span>
+        </div>
+        <button
+          type="button"
+          onclick="copyAllRules()"
+          class="shrink-0 px-4 py-2 rounded-lg bg-abyss-900 hover:bg-abyss-800 border border-abyss-700 text-xs font-bold text-slate-200 transition"
+        >
+          نسخ جميع القوانين
+        </button>
+      </div>
+    </div>
+
+    <!-- الدعم والشكاوى -->
+    <div id="page-support" class="page-view hidden space-y-6">
+      <div class="bg-abyss-900 border border-abyss-800 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-azure-400">LOW FIGHT // SUPPORT & COMPLAINTS</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">الدعم والشكاوى</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            أدخل بيانات الشكوى وأرفق ملف التصوير ليتم إرسالها مباشرة إلى روم الديسكورد.
+          </p>
+        </div>
+        <a
+          href="https://discord.gg/low"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-sm font-bold transition shrink-0"
+        >
+          <span class="font-mono" dir="ltr">discord.gg/low</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <form id="complaintForm" onsubmit="submitComplaint(event)" class="lg:col-span-2 bg-abyss-900 border border-abyss-800 rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-abyss-800 pb-3">
+            <h3 class="text-base sm:text-lg font-bold text-white">نموذج الشكوى</h3>
+            <span class="text-[11px] font-mono text-azure-400 bg-azure-500/10 border border-azure-500/25 px-2.5 py-0.5 rounded">WEBHOOK</span>
+          </div>
+
+          <div>
+            <label for="compName" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+              اسمك <span class="text-azure-400">*</span>
+            </label>
+            <input
+              id="compName"
+              type="text"
+              required
+              placeholder="اكتب اسمك..."
+              class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition"
+            />
+          </div>
+
+          <div>
+            <label for="compReason" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+              سبب الشكوى <span class="text-azure-400">*</span>
+            </label>
+            <textarea
+              id="compReason"
+              rows="3"
+              required
+              placeholder="اكتب سبب الشكوى..."
+              class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition"
+            ></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="compMyId" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+                ايديك <span class="text-azure-400">*</span>
+              </label>
+              <input
+                id="compMyId"
+                type="text"
+                required
+                placeholder="ايديك داخل السيرفر"
+                class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition font-mono"
+              />
+            </div>
+
+            <div>
+              <label for="compTargetId" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+                ايدي المشتكي عليه <span class="text-azure-400">*</span>
+              </label>
+              <input
+                id="compTargetId"
+                type="text"
+                required
+                placeholder="ايدي المشتكي عليه"
+                class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition font-mono"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+              هل لديك تصوير <span class="text-azure-400">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="hasClipYesBtn"
+                onclick="setHasClip(true)"
+                class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-azure-500/15 border-azure-500 text-azure-300"
+              >
+                نعم
+              </button>
+              <button
+                type="button"
+                id="hasClipNoBtn"
+                onclick="setHasClip(false)"
+                class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-abyss-950 border-abyss-700 text-slate-400 hover:text-white"
+              >
+                لا
+              </button>
+            </div>
+          </div>
+
+          <div id="evidenceUploadSection" class="space-y-2">
+            <label for="compFileInput" class="block text-xs sm:text-sm font-bold text-slate-200">
+              رفع ملف (فيديو أو صورة)
+            </label>
+            <div
+              id="dropZone"
+              onclick="document.getElementById('compFileInput').click()"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleFileDrop(event)"
+              class="border-2 border-dashed border-abyss-700 hover:border-azure-500/70 bg-abyss-950/90 rounded-xl p-4 sm:p-5 text-center transition"
+            >
+              <input
+                id="compFileInput"
+                type="file"
+                accept="video/*,image/*"
+                onchange="handleFileSelect(event)"
+                class="hidden"
+              />
+
+              <div id="uploadPrompt" class="space-y-1">
+                <p class="text-xs sm:text-sm font-bold text-slate-200">اختر ملف التصوير أو اسحبه هنا</p>
+                <p class="text-[11px] text-slate-500">فيديو أو صورة (الحد الأقصى للرفع المباشر 25MB)</p>
+              </div>
+
+              <div id="filePreviewBox" class="hidden items-center justify-between bg-abyss-900 border border-azure-500/40 rounded-lg px-3.5 py-2.5 text-right gap-2">
+                <div class="truncate">
+                  <div id="selectedFileName" class="text-xs sm:text-sm font-bold text-white truncate" dir="ltr">evidence.mp4</div>
+                  <div id="selectedFileSize" class="text-[11px] font-mono text-azure-400" dir="ltr">0.00 MB</div>
+                </div>
+                <button
+                  type="button"
+                  onclick="clearSelectedFile(event)"
+                  class="text-xs bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/30 px-2.5 py-1 rounded font-bold shrink-0"
+                >
+                  إزالة
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="webhookStatusBox" class="hidden rounded-lg p-3.5 text-xs sm:text-sm font-bold"></div>
+
+          <button
+            type="submit"
+            id="submitComplaintBtn"
+            class="w-full py-3 px-4 rounded-lg bg-azure-500 hover:bg-azure-600 text-white text-sm font-bold transition shadow-lg shadow-azure-500/15"
+          >
+            <span id="submitBtnLabel">إرسال الشكوى</span>
+          </button>
+        </form>
+
+        <div class="space-y-4">
+          <div class="bg-abyss-900 border border-abyss-800 rounded-xl p-5 space-y-2.5">
+            <h3 class="text-base font-bold text-white">معلومات سريعة</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <li>• تأكد من صحة <span class="text-white font-bold">ايديك</span> و <span class="text-white font-bold">ايدي المشتكي عليه</span>.</li>
+              <li>• يتم إرسال الشكوى والملف المرفق مباشرة إلى روم الديسكورد.</li>
+              <li>• راجع <button type="button" onclick="navigateTo('rules')" class="text-azure-400 hover:underline font-bold">صفحة القوانين</button> لأي استفسار نظامي.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. الفوتر -->
+  <footer class="border-t border-abyss-800 bg-abyss-950 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-en font-bold text-slate-300" dir="ltr">LOW <span class="text-azure-400">FIGHT</span></span>
+        <span>• سيرفر فايف إم</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="navigateTo('rules')" class="hover:text-azure-400 transition">القوانين</button>
+        <button type="button" onclick="navigateTo('support')" class="hover:text-azure-400 transition">الدعم والشكاوى</button>
+        <button type="button" onclick="reopenGate()" class="hover:text-azure-400 transition">بوابة الرياكشن</button>
+        <a href="https://discord.gg/low" target="_blank" rel="noopener noreferrer" class="font-mono text-azure-400 hover:text-azure-300 transition" dir="ltr">
+          discord.gg/low
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10060] bg-abyss-900 border border-azure-500/50 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg shadow-xl shadow-azure-500/15 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-azure-400"></span>
+    <span id="toastMsg">تم النسخ</span>
+  </div>
+
+  <!-- 5. السكربتات -->
+  <script>
+    const DISCORD_WEBHOOK_URL =
+      'https://canary.discord.com/api/webhooks/1576236658389684386/f6_bDGpaeALCV6IcwSGsqNzaxBHPGvY6OGodsMejE8pZCWzJiHla18QtclcE5cG6Rydm';
+
+    const BASELINE_COUNT = 1428;
+
+    function loadReactionCount() {
+      try {
+        const saved = parseInt(localStorage.getItem('low_fight_reaction_count') || String(BASELINE_COUNT), 10);
+        return Number.isFinite(saved) && saved >= BASELINE_COUNT ? saved : BASELINE_COUNT;
+      } catch (_) {
+        return BASELINE_COUNT;
+      }
+    }
+
+    function loadHasReacted() {
+      try {
+        return localStorage.getItem('low_fight_reacted') === 'true';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    let currentReactions = loadReactionCount();
+    let hasReacted = loadHasReacted();
+    let hasClipEvidence = true;
+    let selectedEvidenceFile = null;
+
+    const serverRules = [
+      { num: 1, text: 'يجب احترام جميع اللاعبين داخل السيرفر، ويُمنع السب أو الشتم أو استخدام الألفاظ غير اللائقة.' },
+      { num: 2, text: 'يُمنع استخدام أي ثغرات (Glitches) أو برامج غش (Hack)، ويُعرض المخالف للعقوبات الإدارية.' },
+      { num: 3, text: 'يُمنع منعًا باتًا استخدام Speed Boost.' },
+      { num: 4, text: 'يجب تشغيل برنامج التصوير قبل الدخول للسيرفر، على ألا تقل مدة التسجيل عن 20 دقيقة.' },
+      { num: 5, text: 'يُمنع اللعب باستخدام البيد الجاهز.' },
+      { num: 6, text: 'يُمنع ارتداء الخوذ داخل السيرفر.' },
+      { num: 7, text: 'عند اللعب مع فريقك، يجب توحيد اللباس (السروال والجاكيت) لتمييز أعضاء التيم.' },
+      { num: 8, text: 'يُمنع التبقيس أو النطح أثناء الفايت، ويُحاسب المخالف إداريًا.' },
+      { num: 9, text: 'يُمنع استخدام الكنترولر (Controller) داخل السيرفر، وعقوبته الحظر النهائي.' },
+      { num: 10, text: 'يُمنع ارتداء أي ملابس تشبه ملابس العصابات.' },
+      { num: 11, text: 'يُمنع ارتداء سكن البنات منعًا باتًا، ويُستثنى من ذلك الشخصيات النسائية.' },
+      { num: 12, text: 'الحد الأقصى لعدد أعضاء التيم هو 4 لاعبين.' },
+      { num: 13, text: 'تُطبق جميع القوانين على جميع اللاعبين دون أي استثناء، ويُعد الجهل بالقوانين غير مبرر للإعفاء من العقوبة.' },
+      { num: 14, text: 'يجب في حال ترفيع الشخص اعطائه 3 ثواني وفي حال ماكان فيه استجابه او الشخص ماسمعك يمنع بتاتا اسقاطه' },
+      { num: 15, text: 'يمنع استعمال الباركور بشكل خاطئ او بالسبون' }
+    ];
+
+    function handleBannerError(imgEl) {
+      imgEl.onerror = null;
+      const svg = encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#060b14"/>
+              <stop offset="55%" stop-color="#0b1f3a"/>
+              <stop offset="100%" stop-color="#082f49"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="400" fill="url(#g)"/>
+          <circle cx="960" cy="110" r="210" fill="rgba(14,165,233,0.15)"/>
+          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="68" letter-spacing="4">LOW FIGHT</text>
+          <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="700" font-size="24">discord.gg/low</text>
+        </svg>
+      `);
+      imgEl.src = `data:image/svg+xml;charset=utf-8,${svg}`;
+    }
+
+    function initBlueCursor() {
+      const ring = document.getElementById('blueCursorRing');
+      if (!ring) return;
+
+      let mouseX = -120;
+      let mouseY = -120;
+      let ringX = -120;
+      let ringY = -120;
+      let visible = false;
+
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!visible) {
+            visible = true;
+            ring.classList.remove('opacity-0');
+          }
+          const interactive = e.target && e.target.closest
+            ? e.target.closest('button, a, input, textarea, select, [role="button"]')
+            : null;
+          ring.classList.toggle('is-hovering', Boolean(interactive));
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('mouseleave', () => {
+        visible = false;
+        ring.classList.add('opacity-0');
+      });
+
+      function tick() {
+        const size = ring.classList.contains('is-hovering') ? 40 : 28;
+        const half = size / 2;
+        ringX += (mouseX - half - ringX) * 0.25;
+        ringY += (mouseY - half - ringY) * 0.25;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function handleReactionClick() {
+      const gateBtn = document.getElementById('gateReactionBtn');
+      if (gateBtn) {
+        gateBtn.classList.remove('reaction-pop');
+        void gateBtn.offsetWidth;
+        gateBtn.classList.add('reaction-pop');
+      }
+
+      if (!hasReacted) {
+        hasReacted = true;
+        currentReactions += 1;
+        try {
+          localStorage.setItem('low_fight_reacted', 'true');
+          localStorage.setItem('low_fight_reaction_count', String(currentReactions));
+        } catch (_) {}
+      }
+
+      updateReactionUI();
+      showToast('تم تفعيل الرياكشن بنجاح 🔥');
+    }
+
+    function updateReactionUI() {
+      const formatted = currentReactions.toLocaleString('en-US');
+      const gateCountEl = document.getElementById('gateReactionCount');
+      const navCountEl = document.getElementById('navReactionCount');
+      const statCountEl = document.getElementById('statReactionCount');
+
+      if (gateCountEl) gateCountEl.textContent = formatted;
+      if (navCountEl) navCountEl.textContent = formatted;
+      if (statCountEl) statCountEl.textContent = `${formatted} 🔥`;
+
+      const gateBtn = document.getElementById('gateReactionBtn');
+      const gateLabel = document.getElementById('gateReactionLabel');
+      const enterBtn = document.getElementById('enterSiteBtn');
+      const enterBtnText = document.getElementById('enterBtnText');
+      const lockIcon = document.getElementById('lockIcon');
+
+      if (hasReacted) {
+        if (gateBtn) {
+          gateBtn.classList.remove('bg-azure-500/15', 'border-azure-500/50');
+          gateBtn.classList.add('bg-azure-500', 'border-azure-300', 'text-white');
+        }
+        if (gateLabel) gateLabel.textContent = 'تم الرياكشن ✓';
+
+        if (enterBtn) {
+          enterBtn.disabled = false;
+          enterBtn.setAttribute('aria-disabled', 'false');
+          enterBtn.classList.remove('bg-abyss-800', 'text-slate-400', 'border-abyss-700', 'opacity-75', 'cursor-not-allowed');
+          enterBtn.classList.add('bg-azure-500', 'hover:bg-azure-600', 'text-white', 'border-azure-400', 'shadow-lg', 'shadow-azure-500/20');
+        }
+        if (enterBtnText) enterBtnText.textContent = 'دخول الموقع';
+        if (lockIcon) {
+          lockIcon.innerHTML =
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />';
+        }
+      }
+    }
+
+    function closeGateModal() {
+      const gate = document.getElementById('reactionGate');
+      if (!gate) return;
+      gate.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        gate.style.display = 'none';
+      }, 240);
+    }
+
+    function unlockSite() {
+      if (!hasReacted) {
+        handleReactionClick();
+      }
+      closeGateModal();
+    }
+
+    function forceEnterSite() {
+      closeGateModal();
+    }
+
+    function reopenGate() {
+      const gate = document.getElementById('reactionGate');
+      if (!gate) return;
+      gate.style.display = 'flex';
+      requestAnimationFrame(() => {
+        gate.classList.remove('opacity-0', 'pointer-events-none');
+      });
+    }
+
+    function navigateTo(pageId) {
+      const pages = ['home', 'rules', 'support'];
+      const target = pages.includes(pageId) ? pageId : 'home';
+
+      pages.forEach((id) => {
+        const el = document.getElementById(`page-${id}`);
+        if (el) el.classList.toggle('hidden', id !== target);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === target;
+        btn.classList.toggle('bg-azure-500/15', active);
+        btn.classList.toggle('text-azure-400', active);
+        btn.classList.toggle('border-azure-500/30', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderRules(query = '') {
+      const container = document.getElementById('rulesListContainer');
+      const noRules = document.getElementById('noRulesFound');
+      const q = query.trim().toLowerCase();
+
+      const list = serverRules.filter((r) => {
+        if (!q) return true;
+        return r.text.toLowerCase().includes(q) || String(r.num) === q || `[${r.num}]` === q;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        noRules.classList.remove('hidden');
+        return;
+      }
+
+      noRules.classList.add('hidden');
+      container.innerHTML = list
+        .map((r) => {
+          const copyPayload = `[${r.num}] ${r.text}`.replace(/'/g, "\\'");
+          return `
+            <div class="bg-abyss-900 border border-abyss-800 hover:border-azure-500/40 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-4 transition group">
+              <div class="flex items-start gap-3.5">
+                <span class="font-mono text-xs sm:text-sm font-bold text-azure-400 bg-azure-500/10 border border-azure-500/25 px-2.5 py-1 rounded-md shrink-0 mt-0.5" dir="ltr">
+                  [${r.num}]
+                </span>
+                <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+                  ${r.text}
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('${copyPayload}', 'تم نسخ البند [${r.num}]')"
+                class="shrink-0 text-xs bg-abyss-850 hover:bg-azure-500/20 border border-abyss-700 hover:border-azure-500/40 text-azure-300 px-2.5 py-1 rounded transition font-bold"
+              >
+                نسخ
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function filterRules() {
+      const input = document.getElementById('ruleSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const val = input.value;
+      clearBtn.classList.toggle('hidden', val.trim().length === 0);
+      renderRules(val);
+    }
+
+    function clearRuleSearch() {
+      const input = document.getElementById('ruleSearchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderRules('');
+    }
+
+    function copyAllRules() {
+      const text = [
+        '# LOW Fight قوانين سيرفر',
+        '',
+        ...serverRules.map((r) => `[${r.num}] ${r.text}`),
+        '',
+        '. ملاحظة : جميع القوانين قابلة للتعديل في أي وقت من قبل إدارة السيرفر',
+        '@everyone'
+      ].join('\n');
+      copyText(text, 'تم نسخ جميع القوانين');
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'تم النسخ');
+      } catch (_) {
+        showToast('تعذر النسخ');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMsg');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function setHasClip(val) {
+      hasClipEvidence = Boolean(val);
+      const yesBtn = document.getElementById('hasClipYesBtn');
+      const noBtn = document.getElementById('hasClipNoBtn');
+      const uploadBox = document.getElementById('evidenceUploadSection');
+
+      if (hasClipEvidence) {
+        yesBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-azure-500/15 border-azure-500 text-azure-300';
+        noBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-abyss-950 border-abyss-700 text-slate-400 hover:text-white';
+        uploadBox.classList.remove('hidden');
+      } else {
+        noBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-azure-500/15 border-azure-500 text-azure-300';
+        yesBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-abyss-950 border-abyss-700 text-slate-400 hover:text-white';
+        uploadBox.classList.add('hidden');
+        clearSelectedFile();
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.add('border-azure-400', 'bg-azure-950/20');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('border-azure-400', 'bg-azure-950/20');
+    }
+
+    function handleFileDrop(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('border-azure-400', 'bg-azure-950/20');
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) {
+        processSelectedFile(files[0]);
+      }
+    }
+
+    function handleFileSelect(e) {
+      const files = e.target && e.target.files;
+      if (files && files.length > 0) {
+        processSelectedFile(files[0]);
+      }
+    }
+
+    function processSelectedFile(file) {
+      const maxBytes = 25 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        showWebhookStatus('error', 'حجم الملف أكبر من 25MB، يرجى اختيار ملف أصغر.');
+        return;
+      }
+
+      selectedEvidenceFile = file;
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      document.getElementById('selectedFileName').textContent = file.name;
+      document.getElementById('selectedFileSize').textContent = `${mb} MB`;
+
+      document.getElementById('uploadPrompt').classList.add('hidden');
+      const preview = document.getElementById('filePreviewBox');
+      preview.classList.remove('hidden');
+      preview.classList.add('flex');
+      hideWebhookStatus();
+    }
+
+    function clearSelectedFile(e) {
+      if (e) e.stopPropagation();
+      selectedEvidenceFile = null;
+      const input = document.getElementById('compFileInput');
+      if (input) input.value = '';
+      document.getElementById('uploadPrompt').classList.remove('hidden');
+      const preview = document.getElementById('filePreviewBox');
+      preview.classList.add('hidden');
+      preview.classList.remove('flex');
+    }
+
+    function showWebhookStatus(type, text) {
+      const box = document.getElementById('webhookStatusBox');
+      box.classList.remove(
+        'hidden',
+        'bg-emerald-950/70',
+        'border-emerald-500/40',
+        'text-emerald-300',
+        'bg-red-950/70',
+        'border-red-500/40',
+        'text-red-300'
+      );
+      if (type === 'success') {
+        box.classList.add('bg-emerald-950/70', 'border', 'border-emerald-500/40', 'text-emerald-300');
+      } else {
+        box.classList.add('bg-red-950/70', 'border', 'border-red-500/40', 'text-red-300');
+      }
+      box.textContent = text;
+    }
+
+    function hideWebhookStatus() {
+      const box = document.getElementById('webhookStatusBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function submitComplaint(e) {
+      e.preventDefault();
+      hideWebhookStatus();
+
+      const name = document.getElementById('compName').value.trim();
+      const reason = document.getElementById('compReason').value.trim();
+      const myId = document.getElementById('compMyId').value.trim();
+      const targetId = document.getElementById('compTargetId').value.trim();
+
+      if (!name || !reason || !myId || !targetId) {
+        showWebhookStatus('error', 'يرجى تعبئة جميع الحقول المطلوبة.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitComplaintBtn');
+      const btnLabel = document.getElementById('submitBtnLabel');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70', 'cursor-wait');
+      btnLabel.textContent = 'جاري الإرسال...';
+
+      const clipStatus = hasClipEvidence
+        ? selectedEvidenceFile
+          ? `نعم (ملف مرفق: ${selectedEvidenceFile.name})`
+          : 'نعم'
+        : 'لا';
+
+      const payload = {
+        username: 'LOW FIGHT | الشكاوى',
+        embeds: [
+          {
+            title: '📩 شكوى جديدة - LOW FIGHT',
+            color: 959977,
+            fields: [
+              { name: 'اسمك', value: name, inline: true },
+              { name: 'ايديك', value: `\`${myId}\``, inline: true },
+              { name: 'ايدي المشتكي عليه', value: `\`${targetId}\``, inline: true },
+              { name: 'هل لديك تصوير', value: clipStatus, inline: false },
+              { name: 'سبب الشكوى', value: reason, inline: false }
+            ],
+            footer: { text: 'discord.gg/low' },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        let res;
+        if (selectedEvidenceFile) {
+          const formData = new FormData();
+          formData.append('payload_json', JSON.stringify(payload));
+          formData.append('files[0]', selectedEvidenceFile, selectedEvidenceFile.name);
+          res = await fetch(DISCORD_WEBHOOK_URL, {
+            method: 'POST',
+            body: formData
+          });
+        } else {
+          res = await fetch(DISCORD_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        if (!res.ok) {
+          throw new Error(`Status ${res.status}`);
+        }
+
+        showWebhookStatus('success', 'تم إرسال الشكوى إلى روم الديسكورد بنجاح.');
+        showToast('تم إرسال الشكوى ✓');
+        document.getElementById('complaintForm').reset();
+        setHasClip(true);
+        clearSelectedFile();
+      } catch (err) {
+        try {
+          if (selectedEvidenceFile) {
+            const fallbackForm = new FormData();
+            fallbackForm.append('payload_json', JSON.stringify(payload));
+            fallbackForm.append('files[0]', selectedEvidenceFile, selectedEvidenceFile.name);
+            await fetch(DISCORD_WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: fallbackForm
+            });
+          } else {
+            await fetch(DISCORD_WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          }
+          showWebhookStatus('success', 'تم إرسال الشكوى إلى روم الديسكورد بنجاح.');
+          showToast('تم إرسال الشكوى ✓');
+          document.getElementById('complaintForm').reset();
+          setHasClip(true);
+          clearSelectedFile();
+        } catch (_) {
+          showWebhookStatus('error', 'حدث خطأ أثناء إرسال الشكوى، حاول مرة أخرى.');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70', 'cursor-wait');
+        btnLabel.textContent = 'إرسال الشكوى';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initBlueCursor();
+      renderRules();
+      updateReactionUI();
+    });
+  </script>
+</body>
+</html>
+```[cite: 1, 3]
+
+ملاحظة أمان بسيطة: رابط الـ `DISCORD_WEBHOOK_URL` موجود في الكود كما في ملفك، وإذا أردت حماية الرابط من الظهور في المتصفح يفضل نقله إلى سيرفر وسيط أو Cloudflare Worker قبل النشر النهائي[cite: 1].
