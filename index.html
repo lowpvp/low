@@ -1,1203 +1,945 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOW FIGHT - بوابة السيرفر الرسمية</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Arabic & English Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Tajawal', 'Cairo', 'Inter', 'sans-serif'],
-            en: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            abyss: {
-              950: '#060b14',
-              900: '#0b1324',
-              850: '#0f1a30',
-              800: '#14223d',
-              700: '#1d3156',
-            },
-            azure: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              950: '#082f49',
-            },
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>LOW FIGHT | FiveM Server</title>
   <style>
-    html,
+    :root {
+      --bg-dark: #040916;
+      --bg-card: #09132b;
+      --bg-card-2: #0d1b3e;
+      --blue: #0ea5e9;
+      --blue-bright: #38bdf8;
+      --blue-deep: #0369a1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.25);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #060b14;
-      color: #e2e8f0;
-      font-family: 'Tajawal', sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #0b1d45 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
       overflow-x: hidden;
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'><path fill='%230ea5e9' stroke='%23ffffff' stroke-width='1.5' d='M4 2l15 11.5-6.8 1.4-3.7 6.1z'/></svg>") 3 2, auto;
+      cursor: none;
     }
 
-    a,
-    button,
-    input,
-    textarea,
-    select,
-    [role='button'],
-    .cursor-pointer {
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%2338bdf8' stroke='%23ffffff' stroke-width='1.5' d='M4 2l15 11.5-6.8 1.4-3.7 6.1z'/></svg>") 3 2, pointer;
-    }
+    a, button, input, select, textarea { cursor: none; }
 
-    #blueCursorRing {
+    /* مؤشر ماوس مخصص باللون الأزرق */
+    #custom-cursor {
       position: fixed;
-      top: 0;
-      left: 0;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--blue-bright);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 99999;
+      box-shadow: 0 0 14px var(--blue);
+      transition: width 0.15s, height 0.15s, background 0.15s;
+    }
+
+    #custom-cursor.active {
       width: 28px;
       height: 28px;
-      border: 1.5px solid rgba(56, 189, 248, 0.75);
-      background-color: rgba(14, 165, 233, 0.08);
-      border-radius: 9999px;
-      pointer-events: none !important;
-      z-index: 10050;
-      transform: translate3d(-120px, -120px, 0);
-      transition: width 0.16s ease, height 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, opacity 0.2s ease;
-      box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+      background: rgba(56, 189, 248, 0.22);
     }
 
-    #blueCursorRing.is-hovering {
-      width: 40px;
-      height: 40px;
-      border-color: #38bdf8;
-      background-color: rgba(56, 189, 248, 0.16);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
-    }
-
-    @media (hover: none) and (pointer: coarse) {
-      #blueCursorRing {
-        display: none !important;
-      }
-    }
-
-    .bg-tactical-blue {
-      background-size: 38px 38px;
-      background-image:
-        linear-gradient(to right, rgba(14, 165, 233, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 165, 233, 0.035) 1px, transparent 1px);
-    }
-
-    @keyframes reactionPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-
-    .reaction-pop {
-      animation: reactionPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes fadeInPage {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .page-view {
-      animation: fadeInPage 0.22s ease-out;
-    }
-
-    #reactionGate {
+    /* شاشة تسجيل الدخول الإلزامية قبل فتح الموقع */
+    #discord-login-screen {
       position: fixed;
       inset: 0;
-      z-index: 9990;
-      background-color: rgba(6, 11, 20, 0.94);
+      z-index: 9000;
+      background: radial-gradient(circle at center, #0c2254 0%, #030712 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gate-box {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(9, 19, 43, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .gate-box h1 {
+      color: var(--blue-bright);
+      font-size: 30px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .gate-box p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    /* بوابة الرياكشن (تبدأ من 0) */
+    #reaction-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: radial-gradient(circle at top, #0a1b40 0%, #030712 80%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid var(--blue-bright);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    /* التطبيق الرئيسي */
+    #main-site { display: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(4, 9, 22, 0.88);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      pointer-events: auto;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    #reactionGateCard {
-      position: relative;
-      z-index: 9995;
-      pointer-events: auto;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--blue-bright);
     }
 
-    #gateReactionBtn,
-    #enterSiteBtn {
-      position: relative;
-      z-index: 10;
-      pointer-events: auto;
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: rgba(14, 165, 233, 0.18);
+      border-color: var(--border);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .user-pill img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-blue {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.2), rgba(9, 19, 43, 0.96));
+      border: 1px solid var(--blue-bright);
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--blue-bright);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .btn:hover { background: var(--blue-bright); color: #031126; }
+    .btn:disabled { opacity: 0.45; pointer-events: none; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warning); color: #111; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+    .connect-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #050c1d;
+      border: 1px dashed var(--blue-bright);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-family: monospace;
+      font-size: 16px;
+      direction: ltr;
+    }
+
+    /* صفحة Owner */
+    .owners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .owner-card {
+      background: linear-gradient(160deg, #0b2559 0%, #07132c 100%);
+      border: 1px solid var(--blue-bright);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .owner-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--blue-bright);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .owner-crown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--blue-bright);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* القوانين */
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .rule-item {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* النماذج والإدارة */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #050c1d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .member-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .member-info img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .view-only-tag {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .control-actions {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .control-actions.unlocked {
+      display: flex;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--blue-bright);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      z-index: 9999;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
-<body class="bg-abyss-950 bg-tactical-blue min-h-screen flex flex-col selection:bg-azure-500 selection:text-white">
+<body>
+  <div id="custom-cursor"></div>
+  <div id="toast" class="toast"></div>
 
-  <div id="blueCursorRing" class="hidden md:block opacity-0" aria-hidden="true"></div>
-
-  <!-- 1. بوابة الرياكشن -->
-  <div id="reactionGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" class="flex items-center justify-center p-4 transition-opacity duration-300">
-    <div id="reactionGateCard" class="w-full max-w-md bg-abyss-900 border border-abyss-700 rounded-xl overflow-hidden shadow-2xl shadow-azure-500/15">
-      <div class="relative h-36 sm:h-40 w-full bg-abyss-950 overflow-hidden border-b border-abyss-700">
-        <img
-          src="https://media.discordapp.net/attachments/1545848988282912928/1561447742474162357/image.png?ex=6b0bc7c8&is=6b0a7648&hm=d6f79197ec948c650a91974baa9eb1b30bc9f29775fdb68e0fce958e5b113e39&format=webp&quality=lossless"
-          alt="LOW FIGHT Server Banner"
-          onerror="handleBannerError(this)"
-          class="w-full h-full object-cover object-center opacity-85"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-abyss-900 via-abyss-900/50 to-transparent pointer-events-none"></div>
-        <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-abyss-950/90 border border-azure-500/35 text-[11px] font-mono text-azure-400">
-          LOW FIGHT
-        </div>
-        <div class="absolute bottom-3 right-4 left-4 flex items-end justify-between gap-2">
-          <div>
-            <h1 id="gateTitle" class="font-en font-extrabold text-2xl text-white tracking-tight" dir="ltr">
-              LOW <span class="text-azure-400">FIGHT</span>
-            </h1>
-            <p class="text-xs text-slate-300">اضغط الرياكشن لتفعيل الدخول</p>
-          </div>
-          <span class="font-mono text-xs px-2.5 py-1 rounded bg-abyss-950/90 border border-abyss-700 text-azure-400" dir="ltr">
-            discord.gg/low
-          </span>
-        </div>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-5">
-        <div class="text-center space-y-1">
-          <p class="text-sm sm:text-base font-bold text-white">تفاعل بالرياكشن لفتح الموقع</p>
-          <p class="text-xs text-slate-400">يظهر بالعداد عدد الأشخاص الذين ضغطوا على الرياكشن</p>
-        </div>
-
-        <div class="bg-abyss-950 border border-abyss-700 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            id="gateReactionBtn"
-            onclick="handleReactionClick()"
-            class="flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-lg bg-azure-500/15 hover:bg-azure-500/25 active:scale-[0.98] border border-azure-500/50 transition font-bold text-sm sm:text-base text-white select-none"
-          >
-            <span class="text-xl leading-none" aria-hidden="true">🔥</span>
-            <span id="gateReactionLabel">رياكشن</span>
-          </button>
-
-          <div class="px-3.5 py-2.5 rounded-lg bg-azure-950/80 border border-azure-500/35 text-center shrink-0 min-w-[96px]">
-            <div class="text-[10px] text-azure-400 font-semibold">عدد الضغطات</div>
-            <div id="gateReactionCount" class="font-mono text-base sm:text-lg font-extrabold text-white" dir="ltr">0</div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          id="enterSiteBtn"
-          onclick="unlockSite()"
-          disabled
-          aria-disabled="true"
-          class="w-full py-3 px-4 rounded-lg bg-abyss-800 text-slate-400 border border-abyss-700 font-bold text-sm flex items-center justify-center gap-2 transition opacity-75 cursor-not-allowed"
-        >
-          <svg id="lockIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span id="enterBtnText">دخول الموقع</span>
+  <!-- 1. شاشة تسجيل الدخول الإلزامية قبل فتح الموقع -->
+  <div id="discord-login-screen">
+    <div class="gate-box">
+      <h1>LOW FIGHT</h1>
+      <p>سجّل دخولك بحساب الديسكورد أولاً حتى يُفتح لك الموقع ويتم ربط حسابك تلقائياً.</p>
+      <button class="btn" style="width:100%;padding:13px;" onclick="loginWithDiscord()">
+        تسجيل الدخول عبر Discord
+      </button>
+      <div style="margin-top:12px;">
+        <button class="btn btn-outline btn-sm" onclick="demoDiscordLogin()">
+          دخول تجريبي (قبل ربط OAuth)
         </button>
-
-        <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
-          <button
-            type="button"
-            onclick="copyText('https://discord.gg/low', 'تم نسخ رابط الديسكورد discord.gg/low')"
-            class="font-mono text-azure-400 hover:text-azure-300 underline underline-offset-4"
-            dir="ltr"
-          >
-            discord.gg/low
-          </button>
-          <button
-            type="button"
-            onclick="forceEnterSite()"
-            class="text-slate-500 hover:text-slate-300 transition underline underline-offset-4"
-          >
-            تخطي والدخول مباشرة
-          </button>
-        </div>
       </div>
+      <p id="login-status" style="margin-top:14px;font-size:13px;color:var(--blue-bright);"></p>
     </div>
   </div>
 
-  <!-- 2. الشريط العلوي -->
-  <header class="sticky top-0 z-30 bg-abyss-950/90 backdrop-blur-md border-b border-abyss-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 shrink-0 text-right">
-        <div class="w-9 h-9 rounded-lg bg-abyss-900 border border-azure-500/40 overflow-hidden flex items-center justify-center shrink-0">
-          <img
-            src="https://media.discordapp.net/attachments/1545848988282912928/1561447742474162357/image.png?ex=6b0bc7c8&is=6b0a7648&hm=d6f79197ec948c650a91974baa9eb1b30bc9f29775fdb68e0fce958e5b113e39&format=webp&quality=lossless"
-            alt="LOW FIGHT Logo"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            class="w-full h-full object-cover"
-          />
-          <span class="hidden font-en font-extrabold text-sm text-azure-400">LF</span>
-        </div>
-        <span class="font-en font-extrabold text-lg sm:text-xl tracking-tight text-white" dir="ltr">
-          LOW <span class="text-azure-400">FIGHT</span>
-        </span>
-      </button>
-
-      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-1.5 bg-abyss-900/90 p-1 rounded-lg border border-abyss-800">
-        <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-1.5 rounded-md text-sm font-bold transition bg-azure-500/15 text-azure-400 border border-azure-500/30">
-          الرئيسية
-        </button>
-        <button type="button" onclick="navigateTo('rules')" data-nav="rules" class="nav-btn px-4 py-1.5 rounded-md text-sm font-bold transition text-slate-400 hover:text-white border border-transparent">
-          القوانين
-        </button>
-        <button type="button" onclick="navigateTo('support')" data-nav="support" class="nav-btn px-4 py-1.5 rounded-md text-sm font-bold transition text-slate-400 hover:text-white border border-transparent">
-          الدعم والشكاوى
-        </button>
-      </nav>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button
-          type="button"
-          onclick="handleReactionClick()"
-          title="عدد الضغطات على الرياكشن"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-azure-950/80 border border-azure-500/40 text-xs font-mono font-bold text-azure-300 hover:bg-azure-950 transition"
-        >
+  <!-- 2. بوابة الرياكشن (تبدأ من 0) -->
+  <div id="reaction-gate">
+    <div class="gate-box">
+      <h1>LOW FIGHT</h1>
+      <p>اضغط على الرياكشن لتسجيل تفاعلك وفتح بوابة السيرفر.</p>
+      <div>
+        <button class="reaction-btn" onclick="addReaction()">
           <span>🔥</span>
-          <span id="navReactionCount" dir="ltr">0</span>
-        </button>
-
-        <div class="flex items-center rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs sm:text-sm font-semibold transition overflow-hidden">
-          <a href="https://discord.gg/low" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5">
-            <span class="font-mono" dir="ltr">discord.gg/low</span>
-          </a>
-          <button
-            type="button"
-            onclick="copyText('https://discord.gg/low', 'تم نسخ رابط الديسكورد discord.gg/low')"
-            title="نسخ رابط الديسكورد"
-            class="px-2 py-1.5 bg-black/20 hover:bg-black/35 border-r border-white/15 text-[11px] font-bold"
-          >
-            نسخ
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="md:hidden border-t border-abyss-800 bg-abyss-900/95 px-3 py-2 flex items-center justify-between gap-1.5 overflow-x-auto">
-      <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-btn flex-1 py-1.5 px-2 rounded-md text-xs font-bold text-center transition bg-azure-500/15 text-azure-400 border border-azure-500/30 whitespace-nowrap">
-        الرئيسية
-      </button>
-      <button type="button" onclick="navigateTo('rules')" data-nav="rules" class="nav-btn flex-1 py-1.5 px-2 rounded-md text-xs font-bold text-center transition text-slate-400 border border-transparent whitespace-nowrap">
-        القوانين
-      </button>
-      <button type="button" onclick="navigateTo('support')" data-nav="support" class="nav-btn flex-1 py-1.5 px-2 rounded-md text-xs font-bold text-center transition text-slate-400 border border-transparent whitespace-nowrap">
-        الدعم والشكاوى
-      </button>
-    </div>
-  </header>
-
-  <!-- 3. الصفحات -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
-
-    <!-- الرئيسية -->
-    <div id="page-home" class="page-view space-y-7">
-      <section class="bg-abyss-900 border border-abyss-800 rounded-xl overflow-hidden shadow-xl">
-        <div class="relative h-56 sm:h-72 md:h-80 w-full bg-abyss-950 overflow-hidden border-b border-abyss-800">
-          <img
-            src="https://media.discordapp.net/attachments/1545848988282912928/1561447742474162357/image.png?ex=6b0bc7c8&is=6b0a7648&hm=d6f79197ec948c650a91974baa9eb1b30bc9f29775fdb68e0fce958e5b113e39&format=webp&quality=lossless"
-            alt="صورة سيرفر LOW FIGHT"
-            onerror="handleBannerError(this)"
-            class="w-full h-full object-cover object-center"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-abyss-900 via-abyss-950/60 to-azure-950/30 pointer-events-none"></div>
-
-          <div class="absolute top-4 right-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-abyss-950/85 backdrop-blur-md border border-azure-500/35 text-azure-300 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-azure-400 animate-pulse"></span>
-            <span>السيرفر نشط</span>
-          </div>
-
-          <div class="absolute bottom-4 right-5 left-5 sm:bottom-6 sm:right-8 sm:left-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span class="font-mono text-xs text-azure-400 tracking-wider uppercase">FIVEM SERVER</span>
-              <h2 class="font-en text-2xl sm:text-4xl font-extrabold text-white mt-0.5 leading-tight" dir="ltr">
-                LOW <span class="text-azure-400">FIGHT</span>
-              </h2>
-            </div>
-            <div class="inline-flex items-center gap-2 bg-abyss-950/90 border border-abyss-700 px-3 py-1.5 rounded-lg self-start sm:self-auto">
-              <span class="text-xs text-slate-400">الديسكورد:</span>
-              <span class="font-mono text-xs sm:text-sm font-bold text-azure-400" dir="ltr">discord.gg/low</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="space-y-3.5 max-w-2xl">
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              مرحباً بك في سيرفر <span class="font-en font-bold text-white" dir="ltr">LOW FIGHT</span>. راجع قوانين السيرفر قبل الدخول، أو ارفع شكوى مباشرة للإدارة مع إرفاق التصوير.
-            </p>
-            <div class="pt-1 flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="navigateTo('rules')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-azure-500 hover:bg-azure-600 text-white text-xs sm:text-sm font-bold transition">
-                <span>قوانين السيرفر</span>
-                <span>←</span>
-              </button>
-              <button type="button" onclick="navigateTo('support')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-abyss-850 hover:bg-abyss-800 border border-abyss-700 text-slate-200 text-xs sm:text-sm font-bold transition">
-                <span>الدعم والشكاوى</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="w-full lg:w-80 bg-abyss-950 border border-abyss-700 rounded-xl p-4 space-y-3 shrink-0">
-            <div class="flex items-center justify-between text-xs text-slate-400">
-              <span>أمر الدخول (F8)</span>
-              <span class="font-mono text-azure-400">CFX</span>
-            </div>
-
-            <div class="flex items-center justify-between bg-abyss-900 border border-abyss-700 rounded-lg px-3 py-2 gap-2">
-              <code class="font-mono text-xs sm:text-sm text-slate-200 select-all truncate" dir="ltr">connect qqa9zd9</code>
-              <button
-                type="button"
-                onclick="copyText('connect qqa9zd9', 'تم نسخ أمر الدخول connect qqa9zd9')"
-                class="text-xs bg-azure-500/15 hover:bg-azure-500 text-azure-300 hover:text-white border border-azure-500/30 px-2.5 py-1 rounded transition font-bold shrink-0"
-              >
-                نسخ
-              </button>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <a href="https://discord.gg/low" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold transition">
-                دخول الديسكورد
-              </a>
-              <button
-                type="button"
-                onclick="copyText('https://discord.gg/low', 'تم نسخ رابط الديسكورد discord.gg/low')"
-                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-abyss-850 hover:bg-abyss-800 border border-abyss-700 text-azure-400 text-xs font-bold transition font-mono"
-                dir="ltr"
-              >
-                discord.gg/low
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 px-5 pb-6 sm:px-8 sm:pb-8">
-          <div class="bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
-            <div class="text-xs text-slate-400">اختصار الديسكورد</div>
-            <div class="font-mono text-sm sm:text-base font-bold text-azure-400 mt-0.5" dir="ltr">discord.gg/low</div>
-          </div>
-          <div class="bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
-            <div class="text-xs text-slate-400">عدد ضغطات الرياكشن</div>
-            <div id="statReactionCount" class="font-mono text-sm sm:text-base font-bold text-azure-400 mt-0.5" dir="ltr">0 🔥</div>
-          </div>
-          <div class="col-span-2 sm:col-span-1 bg-abyss-950/80 border border-abyss-800 rounded-lg p-3.5">
-            <div class="text-xs text-slate-400">عدد القوانين</div>
-            <div class="text-sm sm:text-base font-bold text-white mt-0.5">15 قانون رسمي</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div onclick="navigateTo('rules')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')navigateTo('rules')" class="bg-abyss-900 border border-abyss-800 hover:border-azure-500/50 rounded-xl p-5 sm:p-6 transition group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="font-mono text-xs px-2.5 py-1 rounded bg-azure-500/10 border border-azure-500/25 text-azure-400 font-bold">RULES // 15</span>
-            <span class="text-slate-500 group-hover:text-azure-400 transition">←</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-1">القوانين</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">عرض جميع قوانين سيرفر LOW Fight من [1] إلى [15] مع إمكانية البحث والنسخ.</p>
-        </div>
-
-        <div onclick="navigateTo('support')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')navigateTo('support')" class="bg-abyss-900 border border-abyss-800 hover:border-azure-500/50 rounded-xl p-5 sm:p-6 transition group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="font-mono text-xs px-2.5 py-1 rounded bg-azure-500/10 border border-azure-500/25 text-azure-400 font-bold">REPORTS</span>
-            <span class="text-slate-500 group-hover:text-azure-400 transition">←</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-1">الدعم والشكاوى</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">تقديم شكوى مع إرفاق ملف التصوير وإرسالها مباشرة إلى روم الإدارة في الديسكورد.</p>
-        </div>
-      </section>
-    </div>
-
-    <!-- القوانين -->
-    <div id="page-rules" class="page-view hidden space-y-6">
-      <div class="bg-abyss-900 border border-abyss-800 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div class="font-mono text-xs text-azure-400 mb-1"># LOW Fight قوانين سيرفر</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white"># LOW Fight قوانين سيرفر</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">جميع القوانين من [1] إلى [15] الخاصة بسيرفر LOW Fight.</p>
-        </div>
-
-        <div class="w-full md:w-72 relative">
-          <input
-            type="text"
-            id="ruleSearchInput"
-            oninput="filterRules()"
-            placeholder="ابحث في القوانين أو برقم البند..."
-            class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition"
-          />
-          <button
-            type="button"
-            id="clearSearchBtn"
-            onclick="clearRuleSearch()"
-            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
-          >
-            مسح
-          </button>
-        </div>
-      </div>
-
-      <div id="rulesListContainer" class="space-y-3"></div>
-
-      <div id="noRulesFound" class="hidden bg-abyss-900 border border-abyss-800 rounded-xl p-8 text-center">
-        <p class="text-sm text-slate-400">لا توجد نتائج مطابقة للبحث.</p>
-        <button type="button" onclick="clearRuleSearch()" class="mt-3 text-xs font-bold text-azure-400 hover:underline">
-          إظهار جميع القوانين
+          <span id="gate-reaction-count">0</span>
         </button>
       </div>
-
-      <div class="bg-azure-950/50 border border-azure-500/40 rounded-xl p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 flex-col sm:flex-row">
-        <div class="space-y-1">
-          <p class="text-sm sm:text-base font-bold text-sky-100">
-            . ملاحظة : جميع القوانين قابلة للتعديل في أي وقت من قبل إدارة السيرفر
-          </p>
-          <span class="inline-block font-mono text-xs text-azure-400 bg-abyss-950/80 px-2 py-0.5 rounded" dir="ltr">@everyone</span>
-        </div>
-        <button
-          type="button"
-          onclick="copyAllRules()"
-          class="shrink-0 px-4 py-2 rounded-lg bg-abyss-900 hover:bg-abyss-800 border border-abyss-700 text-xs font-bold text-slate-200 transition"
-        >
-          نسخ جميع القوانين
-        </button>
-      </div>
+      <button id="enter-site-btn" class="btn" style="width:100%;" disabled onclick="enterMainSite()">
+        دخول الموقع
+      </button>
     </div>
-
-    <!-- الدعم والشكاوى -->
-    <div id="page-support" class="page-view hidden space-y-6">
-      <div class="bg-abyss-900 border border-abyss-800 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-mono text-azure-400">LOW FIGHT // SUPPORT & COMPLAINTS</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">الدعم والشكاوى</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            أدخل بيانات الشكوى وأرفق ملف التصوير ليتم إرسالها مباشرة إلى روم الديسكورد.
-          </p>
-        </div>
-        <a
-          href="https://discord.gg/low"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] text-white text-sm font-bold transition shrink-0"
-        >
-          <span class="font-mono" dir="ltr">discord.gg/low</span>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <form id="complaintForm" onsubmit="submitComplaint(event)" class="lg:col-span-2 bg-abyss-900 border border-abyss-800 rounded-xl p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-abyss-800 pb-3">
-            <h3 class="text-base sm:text-lg font-bold text-white">نموذج الشكوى</h3>
-            <span class="text-[11px] font-mono text-azure-400 bg-azure-500/10 border border-azure-500/25 px-2.5 py-0.5 rounded">WEBHOOK</span>
-          </div>
-
-          <div>
-            <label for="compName" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
-              اسمك <span class="text-azure-400">*</span>
-            </label>
-            <input
-              id="compName"
-              type="text"
-              required
-              placeholder="اكتب اسمك..."
-              class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition"
-            />
-          </div>
-
-          <div>
-            <label for="compReason" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
-              سبب الشكوى <span class="text-azure-400">*</span>
-            </label>
-            <textarea
-              id="compReason"
-              rows="3"
-              required
-              placeholder="اكتب سبب الشكوى..."
-              class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition"
-            ></textarea>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="compMyId" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
-                ايديك <span class="text-azure-400">*</span>
-              </label>
-              <input
-                id="compMyId"
-                type="text"
-                required
-                placeholder="ايديك داخل السيرفر"
-                class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition font-mono"
-              />
-            </div>
-
-            <div>
-              <label for="compTargetId" class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
-                ايدي المشتكي عليه <span class="text-azure-400">*</span>
-              </label>
-              <input
-                id="compTargetId"
-                type="text"
-                required
-                placeholder="ايدي المشتكي عليه"
-                class="w-full bg-abyss-950 border border-abyss-700 focus:border-azure-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition font-mono"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
-              هل لديك تصوير <span class="text-azure-400">*</span>
-            </label>
-            <div class="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                id="hasClipYesBtn"
-                onclick="setHasClip(true)"
-                class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-azure-500/15 border-azure-500 text-azure-300"
-              >
-                نعم
-              </button>
-              <button
-                type="button"
-                id="hasClipNoBtn"
-                onclick="setHasClip(false)"
-                class="py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-abyss-950 border-abyss-700 text-slate-400 hover:text-white"
-              >
-                لا
-              </button>
-            </div>
-          </div>
-
-          <div id="evidenceUploadSection" class="space-y-2">
-            <label for="compFileInput" class="block text-xs sm:text-sm font-bold text-slate-200">
-              رفع ملف (فيديو أو صورة)
-            </label>
-            <div
-              id="dropZone"
-              onclick="document.getElementById('compFileInput').click()"
-              ondragover="handleDragOver(event)"
-              ondragleave="handleDragLeave(event)"
-              ondrop="handleFileDrop(event)"
-              class="border-2 border-dashed border-abyss-700 hover:border-azure-500/70 bg-abyss-950/90 rounded-xl p-4 sm:p-5 text-center transition"
-            >
-              <input
-                id="compFileInput"
-                type="file"
-                accept="video/*,image/*"
-                onchange="handleFileSelect(event)"
-                class="hidden"
-              />
-
-              <div id="uploadPrompt" class="space-y-1">
-                <p class="text-xs sm:text-sm font-bold text-slate-200">اختر ملف التصوير أو اسحبه هنا</p>
-                <p class="text-[11px] text-slate-500">فيديو أو صورة (الحد الأقصى للرفع المباشر 25MB)</p>
-              </div>
-
-              <div id="filePreviewBox" class="hidden items-center justify-between bg-abyss-900 border border-azure-500/40 rounded-lg px-3.5 py-2.5 text-right gap-2">
-                <div class="truncate">
-                  <div id="selectedFileName" class="text-xs sm:text-sm font-bold text-white truncate" dir="ltr">evidence.mp4</div>
-                  <div id="selectedFileSize" class="text-[11px] font-mono text-azure-400" dir="ltr">0.00 MB</div>
-                </div>
-                <button
-                  type="button"
-                  onclick="clearSelectedFile(event)"
-                  class="text-xs bg-red-500/15 hover:bg-red-500/30 text-red-300 border border-red-500/30 px-2.5 py-1 rounded font-bold shrink-0"
-                >
-                  إزالة
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="webhookStatusBox" class="hidden rounded-lg p-3.5 text-xs sm:text-sm font-bold"></div>
-
-          <button
-            type="submit"
-            id="submitComplaintBtn"
-            class="w-full py-3 px-4 rounded-lg bg-azure-500 hover:bg-azure-600 text-white text-sm font-bold transition shadow-lg shadow-azure-500/15"
-          >
-            <span id="submitBtnLabel">إرسال الشكوى</span>
-          </button>
-        </form>
-
-        <div class="space-y-4">
-          <div class="bg-abyss-900 border border-abyss-800 rounded-xl p-5 space-y-2.5">
-            <h3 class="text-base font-bold text-white">معلومات سريعة</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-              <li>• تأكد من صحة <span class="text-white font-bold">ايديك</span> و <span class="text-white font-bold">ايدي المشتكي عليه</span>.</li>
-              <li>• يتم إرسال الشكوى والملف المرفق مباشرة إلى روم الديسكورد.</li>
-              <li>• راجع <button type="button" onclick="navigateTo('rules')" class="text-azure-400 hover:underline font-bold">صفحة القوانين</button> لأي استفسار نظامي.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- 4. الفوتر -->
-  <footer class="border-t border-abyss-800 bg-abyss-950 py-6 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="flex items-center gap-2">
-        <span class="font-en font-bold text-slate-300" dir="ltr">LOW <span class="text-azure-400">FIGHT</span></span>
-        <span>• سيرفر فايف إم</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <button type="button" onclick="navigateTo('rules')" class="hover:text-azure-400 transition">القوانين</button>
-        <button type="button" onclick="navigateTo('support')" class="hover:text-azure-400 transition">الدعم والشكاوى</button>
-        <button type="button" onclick="reopenGate()" class="hover:text-azure-400 transition">بوابة الرياكشن</button>
-        <a href="https://discord.gg/low" target="_blank" rel="noopener noreferrer" class="font-mono text-azure-400 hover:text-azure-300 transition" dir="ltr">
-          discord.gg/low
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10060] bg-abyss-900 border border-azure-500/50 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-lg shadow-xl shadow-azure-500/15 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
-    <span class="w-2 h-2 rounded-full bg-azure-400"></span>
-    <span id="toastMsg">تم النسخ</span>
   </div>
 
-  <!-- 5. السكربتات -->
+  <!-- 3. الموقع الرئيسي -->
+  <div id="main-site">
+    <header>
+      <div class="brand">👑 LOW FIGHT</div>
+      <nav>
+        <button class="nav-btn active" onclick="showPage('home', this)">الرئيسية</button>
+        <button class="nav-btn" onclick="showPage('owner', this)">👑 Owner</button>
+        <button class="nav-btn" onclick="showPage('laws', this)">القوانين (15)</button>
+        <button class="nav-btn" onclick="showPage('complaints', this)">الشكاوى</button>
+        <button class="nav-btn" onclick="showPage('admin', this)">الإدارة العليا</button>
+      </nav>
+      <div class="header-right">
+        <span>الرياكشنات: <strong id="header-reaction-count">0</strong></span>
+        <div class="user-pill" id="header-user-pill">
+          <img id="header-user-avatar" src="" alt="avatar" />
+          <span id="header-user-name">لاعب</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="logoutDiscord()">خروج</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- الرئيسية -->
+      <section id="page-home" class="page active">
+        <div class="card card-blue">
+          <h2>مرحباً بك في سيرفر LOW FIGHT</h2>
+          <p style="color:var(--muted);line-height:1.7;">
+            سيرفر فايت عربي بتجربة لعب سلسة، قوانين واضحة، ودعم متواصل عبر الديسكورد:
+            <strong style="color:var(--blue-bright);">discord.gg/low</strong>
+          </p>
+          <div class="connect-box">
+            <span>connect qqa9zd9</span>
+            <button class="btn btn-sm" onclick="copyConnect()">نسخ أمر F8</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- صفحة Owner -->
+      <section id="page-owner" class="page">
+        <div class="card card-blue">
+          <h2>👑 Owner — LOW FIGHT</h2>
+          <p style="color:var(--muted);">مؤسسو ومُلّاك السيرفر الرسميون.</p>
+          <div class="owners-grid">
+            <div class="owner-card">
+              <div class="owner-crown-badge">👑 Owner</div>
+              <img
+                class="owner-avatar"
+                src="https://cdn.discordapp.com/embed/avatars/0.png"
+                alt="weli 0"
+                id="owner-weli-avatar"
+              />
+              <h3>👑 weli 0</h3>
+              <p style="color:var(--blue-bright);font-size:13px;margin-top:6px;">LO I Owner 👑</p>
+            </div>
+
+            <div class="owner-card">
+              <div class="owner-crown-badge">👑 Owner</div>
+              <img
+                class="owner-avatar"
+                src="https://cdn.discordapp.com/embed/avatars/1.png"
+                alt="! CROWN 1"
+                id="owner-crown-avatar"
+              />
+              <h3>👑 ! CROWN 1</h3>
+              <p style="color:var(--blue-bright);font-size:13px;margin-top:6px;">LO I Owner 👑</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- القوانين 15 -->
+      <section id="page-laws" class="page">
+        <div class="card">
+          <h2>قوانين سيرفر LOW FIGHT (15 قانون)</h2>
+          <div class="rules-list" id="rules-container"></div>
+        </div>
+      </section>
+
+      <!-- الشكاوى -->
+      <section id="page-complaints" class="page">
+        <div class="card">
+          <h2>تقديم شكوى للإدارة</h2>
+          <form onsubmit="submitComplaint(event)">
+            <div class="form-grid">
+              <input type="text" id="complaint-reporter" placeholder="اسمك في الديسكورد" required />
+              <input type="text" id="complaint-target" placeholder="اسم أو آيدي المشتكى عليه" required />
+              <input type="text" id="complaint-proof" placeholder="رابط مقطع التصوير (مطلوب)" required />
+            </div>
+            <textarea id="complaint-details" rows="4" placeholder="اشرح تفاصيل المخالفة بدقة..." required></textarea>
+            <div class="form-grid" style="margin-top:12px;">
+              <input type="url" id="complaint-webhook" placeholder="رابط Discord Webhook (اختياري)" />
+              <button type="submit" class="btn">إرسال الشكوى</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- الإدارة العليا -->
+      <section id="page-admin" class="page">
+        <div class="card card-blue">
+          <h2>لوحة الإدارة العليا</h2>
+          <p style="color:var(--muted);margin-bottom:14px;">
+            القائمة تعرض فقط الأعضاء أصحاب الرتبة <code>1576547551467806730</code> بدون إضافة أي أعضاء وهميين، ولا يفتح التحكم إلا لمن يملك كلمة المرور.
+          </p>
+
+          <div class="form-grid">
+            <input
+              type="text"
+              id="bot-api-url"
+              placeholder="رابط البوت من Bot Hosting (مثال: http://node.bot-hosting.net:3000)"
+            />
+            <input
+              type="password"
+              id="admin-pass-input"
+              placeholder="أدخل كلمة مرور الإدارة العليا للتحكم"
+            />
+            <button class="btn" onclick="unlockAdminControls()">تفعيل التحكم وجلب القائمة</button>
+            <button class="btn btn-outline" onclick="lockAdminControls()">قفل التحكم</button>
+          </div>
+
+          <div id="admin-status-bar" style="font-size:13px;color:var(--warning);margin-bottom:12px;">
+            وضع العرض فقط — أدخل كلمة المرور الصحيحة لتفعيل أزرار التحكم.
+          </div>
+
+          <!-- أدوات إضافية تظهر فقط بعد إدخال الباسورد الصحيح -->
+          <div id="admin-extra-tools" style="display:none;margin-bottom:18px;padding:14px;background:#050c1d;border-radius:12px;border:1px solid var(--border);">
+            <div class="form-grid" style="margin-bottom:0;">
+              <input type="text" id="unban-user-id" placeholder="آيدي عضو لفك الباند (Unban)" />
+              <button class="btn btn-sm" onclick="runAdminAction('unban', { userId: document.getElementById('unban-user-id').value.trim() })">
+                فك الباند
+              </button>
+              <select id="admin-role-select">
+                <option value="">اختر رتبة للإعطاء / السحب</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="filtered-members-list"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <script>
-    const DISCORD_WEBHOOK_URL =
-      'https://canary.discord.com/api/webhooks/1576236658389684386/f6_bDGpaeALCV6IcwSGsqNzaxBHPGvY6OGodsMejE8pZCWzJiHla18QtclcE5cG6Rydm';
+    // ==================== إعدادات المشروع ====================
+    const DISCORD_CLIENT_ID = 'ضع_CLIENT_ID_هنا';
+    const DEFAULT_BOT_API = 'ضع_رابط_البوت_المفتوح_من_الاستضافة';
+    const TARGET_ROLE_ID = '1576547551467806730';
+    const ADMIN_SECRET_PASS = 'LO#99xK!72@Fight$Admin2026';
 
-    const BASELINE_COUNT = 0;
+    const SESSION_KEY = 'low_fight_discord_user';
+    const REACTIONS_KEY = 'low_fight_reactions_v0';
 
-    function loadReactionCount() {
-      try {
-        const saved = parseInt(localStorage.getItem('low_fight_reaction_count') || String(BASELINE_COUNT), 10);
-        return Number.isFinite(saved) && saved >= 0 ? saved : BASELINE_COUNT;
-      } catch (_) {
-        return BASELINE_COUNT;
-      }
+    let currentUser = null;
+    let reactionsCount = 0;
+    let isAdminUnlocked = false;
+    let adminMembers = []; // تبدأ فارغة تماماً بدون أي أعضاء وهميين
+
+    // مؤشر الماوس المخصص
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mousedown', () => cursor.classList.add('active'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('active'));
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
     }
 
-    function loadHasReacted() {
-      try {
-        return localStorage.getItem('low_fight_reacted') === 'true';
-      } catch (_) {
-        return false;
-      }
+    // ==================== تسجيل الدخول بالديسكورد قبل فتح الموقع ====================
+    function loginWithDiscord() {
+      const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
+      const url = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&response_type=code&redirect_uri=${redirectUri}&scope=identify`;
+      window.location.href = url;
     }
 
-    let currentReactions = loadReactionCount();
-    let hasReacted = loadHasReacted();
-    let hasClipEvidence = true;
-    let selectedEvidenceFile = null;
-
-    const serverRules = [
-      { num: 1, text: 'يجب احترام جميع اللاعبين داخل السيرفر، ويُمنع السب أو الشتم أو استخدام الألفاظ غير اللائقة.' },
-      { num: 2, text: 'يُمنع استخدام أي ثغرات (Glitches) أو برامج غش (Hack)، ويُعرض المخالف للعقوبات الإدارية.' },
-      { num: 3, text: 'يُمنع منعًا باتًا استخدام Speed Boost.' },
-      { num: 4, text: 'يجب تشغيل برنامج التصوير قبل الدخول للسيرفر، على ألا تقل مدة التسجيل عن 20 دقيقة.' },
-      { num: 5, text: 'يُمنع اللعب باستخدام البيد الجاهز.' },
-      { num: 6, text: 'يُمنع ارتداء الخوذ داخل السيرفر.' },
-      { num: 7, text: 'عند اللعب مع فريقك، يجب توحيد اللباس (السروال والجاكيت) لتمييز أعضاء التيم.' },
-      { num: 8, text: 'يُمنع التبقيس أو النطح أثناء الفايت، ويُحاسب المخالف إداريًا.' },
-      { num: 9, text: 'يُمنع استخدام الكنترولر (Controller) داخل السيرفر، وعقوبته الحظر النهائي.' },
-      { num: 10, text: 'يُمنع ارتداء أي ملابس تشبه ملابس العصابات.' },
-      { num: 11, text: 'يُمنع ارتداء سكن البنات منعًا باتًا، ويُستثنى من ذلك الشخصيات النسائية.' },
-      { num: 12, text: 'الحد الأقصى لعدد أعضاء التيم هو 4 لاعبين.' },
-      { num: 13, text: 'تُطبق جميع القوانين على جميع اللاعبين دون أي استثناء، ويُعد الجهل بالقوانين غير مبرر للإعفاء من العقوبة.' },
-      { num: 14, text: 'يجب في حال ترفيع الشخص اعطائه 3 ثواني وفي حال ماكان فيه استجابه او الشخص ماسمعك يمنع بتاتا اسقاطه' },
-      { num: 15, text: 'يمنع استعمال الباركور بشكل خاطئ او بالسبون' }
-    ];
-
-    function handleBannerError(imgEl) {
-      imgEl.onerror = null;
-      const svg = encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
-          <defs>
-            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#060b14"/>
-              <stop offset="55%" stop-color="#0b1f3a"/>
-              <stop offset="100%" stop-color="#082f49"/>
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="400" fill="url(#g)"/>
-          <circle cx="960" cy="110" r="210" fill="rgba(14,165,233,0.15)"/>
-          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="68" letter-spacing="4">LOW FIGHT</text>
-          <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="700" font-size="24">discord.gg/low</text>
-        </svg>
-      `);
-      imgEl.src = `data:image/svg+xml;charset=utf-8,${svg}`;
-    }
-
-    function initBlueCursor() {
-      const ring = document.getElementById('blueCursorRing');
-      if (!ring) return;
-
-      let mouseX = -120;
-      let mouseY = -120;
-      let ringX = -120;
-      let ringY = -120;
-      let visible = false;
-
-      window.addEventListener(
-        'mousemove',
-        (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-          if (!visible) {
-            visible = true;
-            ring.classList.remove('opacity-0');
-          }
-          const interactive = e.target && e.target.closest
-            ? e.target.closest('button, a, input, textarea, select, [role="button"]')
-            : null;
-          ring.classList.toggle('is-hovering', Boolean(interactive));
-        },
-        { passive: true }
-      );
-
-      document.addEventListener('mouseleave', () => {
-        visible = false;
-        ring.classList.add('opacity-0');
+    function demoDiscordLogin() {
+      completeLogin({
+        id: '0',
+        username: 'player_low',
+        globalName: 'لاعب LOW FIGHT',
+        avatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
+        inGuild: true
       });
-
-      function tick() {
-        const size = ring.classList.contains('is-hovering') ? 40 : 28;
-        const half = size / 2;
-        ringX += (mouseX - half - ringX) * 0.25;
-        ringY += (mouseY - half - ringY) * 0.25;
-        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
     }
 
-    function handleReactionClick() {
-      const gateBtn = document.getElementById('gateReactionBtn');
-      if (gateBtn) {
-        gateBtn.classList.remove('reaction-pop');
-        void gateBtn.offsetWidth;
-        gateBtn.classList.add('reaction-pop');
-      }
+    function completeLogin(user) {
+      currentUser = user;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      document.getElementById('discord-login-screen').style.display = 'none';
+      document.getElementById('reaction-gate').style.display = 'flex';
 
-      if (!hasReacted) {
-        hasReacted = true;
-        currentReactions += 1;
+      const displayName = user.nickname || user.globalName || user.username;
+      document.getElementById('header-user-name').textContent = displayName;
+      document.getElementById('header-user-avatar').src = user.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png';
+
+      const reporterInput = document.getElementById('complaint-reporter');
+      if (reporterInput && !reporterInput.value) reporterInput.value = displayName;
+    }
+
+    function logoutDiscord() {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      location.reload();
+    }
+
+    async function checkAuthOnStart() {
+      const savedApi = localStorage.getItem('low_fight_bot_api') || DEFAULT_BOT_API;
+      document.getElementById('bot-api-url').value = savedApi;
+
+      const savedUser = localStorage.getItem(SESSION_KEY);
+      if (savedUser) {
         try {
-          localStorage.setItem('low_fight_reacted', 'true');
-          localStorage.setItem('low_fight_reaction_count', String(currentReactions));
+          completeLogin(JSON.parse(savedUser));
+          return;
         } catch (_) {}
       }
 
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      if (!code) return;
+
+      window.history.replaceState({}, document.title, window.location.pathname);
+      document.getElementById('login-status').textContent = 'جاري التحقق من حسابك عبر البوت...';
+
+      const apiUrl = (document.getElementById('bot-api-url').value || DEFAULT_BOT_API).replace(/\/+$/, '');
+      try {
+        const res = await fetch(`${apiUrl}/api/auth/discord`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code,
+            redirectUri: window.location.origin + window.location.pathname
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success && data.user) {
+          completeLogin(data.user);
+        } else {
+          document.getElementById('login-status').textContent = data.error || 'تعذر تسجيل الدخول.';
+        }
+      } catch (err) {
+        document.getElementById('login-status').textContent = 'تعذر الاتصال بالبوت.';
+      }
+    }
+
+    // ==================== بوابة الرياكشن (تبدأ من 0) ====================
+    function initReactions() {
+      const saved = Number(localStorage.getItem(REACTIONS_KEY) || '0');
+      reactionsCount = Number.isNaN(saved) ? 0 : saved;
       updateReactionUI();
-      showToast('تم تفعيل الرياكشن بنجاح 🔥');
+    }
+
+    function addReaction() {
+      reactionsCount += 1;
+      localStorage.setItem(REACTIONS_KEY, String(reactionsCount));
+      updateReactionUI();
+      document.getElementById('enter-site-btn').disabled = false;
     }
 
     function updateReactionUI() {
-      const formatted = currentReactions.toLocaleString('en-US');
-      const gateCountEl = document.getElementById('gateReactionCount');
-      const navCountEl = document.getElementById('navReactionCount');
-      const statCountEl = document.getElementById('statReactionCount');
-
-      if (gateCountEl) gateCountEl.textContent = formatted;
-      if (navCountEl) navCountEl.textContent = formatted;
-      if (statCountEl) statCountEl.textContent = `${formatted} 🔥`;
-
-      const gateBtn = document.getElementById('gateReactionBtn');
-      const gateLabel = document.getElementById('gateReactionLabel');
-      const enterBtn = document.getElementById('enterSiteBtn');
-      const enterBtnText = document.getElementById('enterBtnText');
-      const lockIcon = document.getElementById('lockIcon');
-
-      if (hasReacted) {
-        if (gateBtn) {
-          gateBtn.classList.remove('bg-azure-500/15', 'border-azure-500/50');
-          gateBtn.classList.add('bg-azure-500', 'border-azure-300', 'text-white');
-        }
-        if (gateLabel) gateLabel.textContent = 'تم الرياكشن ✓';
-
-        if (enterBtn) {
-          enterBtn.disabled = false;
-          enterBtn.setAttribute('aria-disabled', 'false');
-          enterBtn.classList.remove('bg-abyss-800', 'text-slate-400', 'border-abyss-700', 'opacity-75', 'cursor-not-allowed');
-          enterBtn.classList.add('bg-azure-500', 'hover:bg-azure-600', 'text-white', 'border-azure-400', 'shadow-lg', 'shadow-azure-500/20');
-        }
-        if (enterBtnText) enterBtnText.textContent = 'دخول الموقع';
-        if (lockIcon) {
-          lockIcon.innerHTML =
-            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />';
-        }
+      document.getElementById('gate-reaction-count').textContent = reactionsCount;
+      document.getElementById('header-reaction-count').textContent = reactionsCount;
+      if (reactionsCount > 0) {
+        document.getElementById('enter-site-btn').disabled = false;
       }
     }
 
-    function closeGateModal() {
-      const gate = document.getElementById('reactionGate');
-      if (!gate) return;
-      gate.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => {
-        gate.style.display = 'none';
-      }, 240);
+    function enterMainSite() {
+      document.getElementById('reaction-gate').style.display = 'none';
+      document.getElementById('main-site').style.display = 'block';
     }
 
-    function unlockSite() {
-      if (!hasReacted) {
-        handleReactionClick();
-      }
-      closeGateModal();
+    // ==================== التنقل والقوانين والشكاوى ====================
+    function showPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      if (btn) btn.classList.add('active');
     }
 
-    function forceEnterSite() {
-      closeGateModal();
+    function copyConnect() {
+      navigator.clipboard.writeText('connect qqa9zd9');
+      showToast('تم نسخ أمر الدخول: connect qqa9zd9');
     }
 
-    function reopenGate() {
-      const gate = document.getElementById('reactionGate');
-      if (!gate) return;
-      gate.style.display = 'flex';
-      requestAnimationFrame(() => {
-        gate.classList.remove('opacity-0', 'pointer-events-none');
-      });
-    }
+    const laws = [
+      'الالتزام بالأخلاق والاحترام المتبادل مع جميع اللاعبين والإدارة.',
+      'يُمنع منعاً باتاً استخدام أي هاكات أو برامج غش أو ملفات مخالفة.',
+      'يُمنع استغلال القلتشات أو الأخطاء البرمجية لصالحك.',
+      'الحد الأقصى للتيم داخل الفايت 4 لاعبين فقط.',
+      'يُمنع التحالف بين أكثر من تيم أثناء المواجهات.',
+      'الالتزام بمناطق اللعب المحددة وعدم الهروب إلى مناطق غير مسموحة.',
+      'يُمنع السب أو القذف أو الإهانة العائلية أو الدينية.',
+      'يجب الاحتفاظ بتصوير آخر 20 دقيقة أثناء اللعب لتقديمه عند الطلب.',
+      'يُمنع الاعتراض على قرارات الإدارة بشكل عشوائي؛ استخدم قسم الشكاوى.',
+      'يُمنع انتحال صفة الإدارة أو الأونرز بأي شكل.',
+      'يُمنع الترويج لسيرفرات أخرى داخل السيرفر أو الديسكورد.',
+      'الالتزام بأوامر الدخول والصيانة عند إعلان الإدارة.',
+      'يُمنع استخدام ماكرو أو أي أداة خارجية تعطي أفضلية غير عادلة.',
+      'تُطبق العقوبة حسب جسامة المخالفة وقد تصل للحظر النهائي.',
+      'دخولك السيرفر يعني موافقتك الكاملة على جميع القوانين الـ 15.'
+    ];
 
-    function navigateTo(pageId) {
-      const pages = ['home', 'rules', 'support'];
-      const target = pages.includes(pageId) ? pageId : 'home';
-
-      pages.forEach((id) => {
-        const el = document.getElementById(`page-${id}`);
-        if (el) el.classList.toggle('hidden', id !== target);
-      });
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-nav') === target;
-        btn.classList.toggle('bg-azure-500/15', active);
-        btn.classList.toggle('text-azure-400', active);
-        btn.classList.toggle('border-azure-500/30', active);
-        btn.classList.toggle('text-slate-400', !active);
-        btn.classList.toggle('border-transparent', !active);
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderRules(query = '') {
-      const container = document.getElementById('rulesListContainer');
-      const noRules = document.getElementById('noRulesFound');
-      const q = query.trim().toLowerCase();
-
-      const list = serverRules.filter((r) => {
-        if (!q) return true;
-        return r.text.toLowerCase().includes(q) || String(r.num) === q || `[${r.num}]` === q;
-      });
-
-      if (list.length === 0) {
-        container.innerHTML = '';
-        noRules.classList.remove('hidden');
-        return;
-      }
-
-      noRules.classList.add('hidden');
-      container.innerHTML = list
-        .map((r) => {
-          const copyPayload = `[${r.num}] ${r.text}`.replace(/'/g, "\\'");
-          return `
-            <div class="bg-abyss-900 border border-abyss-800 hover:border-azure-500/40 rounded-xl p-4 sm:p-5 flex items-start justify-between gap-4 transition group">
-              <div class="flex items-start gap-3.5">
-                <span class="font-mono text-xs sm:text-sm font-bold text-azure-400 bg-azure-500/10 border border-azure-500/25 px-2.5 py-1 rounded-md shrink-0 mt-0.5" dir="ltr">
-                  [${r.num}]
-                </span>
-                <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
-                  ${r.text}
-                </p>
-              </div>
-              <button
-                type="button"
-                onclick="copyText('${copyPayload}', 'تم نسخ البند [${r.num}]')"
-                class="shrink-0 text-xs bg-abyss-850 hover:bg-azure-500/20 border border-abyss-700 hover:border-azure-500/40 text-azure-300 px-2.5 py-1 rounded transition font-bold"
-              >
-                نسخ
-              </button>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function filterRules() {
-      const input = document.getElementById('ruleSearchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      const val = input.value;
-      clearBtn.classList.toggle('hidden', val.trim().length === 0);
-      renderRules(val);
-    }
-
-    function clearRuleSearch() {
-      const input = document.getElementById('ruleSearchInput');
-      input.value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderRules('');
-    }
-
-    function copyAllRules() {
-      const text = [
-        '# LOW Fight قوانين سيرفر',
-        '',
-        ...serverRules.map((r) => `[${r.num}] ${r.text}`),
-        '',
-        '. ملاحظة : جميع القوانين قابلة للتعديل في أي وقت من قبل إدارة السيرفر',
-        '@everyone'
-      ].join('\n');
-      copyText(text, 'تم نسخ جميع القوانين');
-    }
-
-    function copyText(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(msg || 'تم النسخ');
-      } catch (_) {
-        showToast('تعذر النسخ');
-      }
-      document.body.removeChild(ta);
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMsg');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    function setHasClip(val) {
-      hasClipEvidence = Boolean(val);
-      const yesBtn = document.getElementById('hasClipYesBtn');
-      const noBtn = document.getElementById('hasClipNoBtn');
-      const uploadBox = document.getElementById('evidenceUploadSection');
-
-      if (hasClipEvidence) {
-        yesBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-azure-500/15 border-azure-500 text-azure-300';
-        noBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-abyss-950 border-abyss-700 text-slate-400 hover:text-white';
-        uploadBox.classList.remove('hidden');
-      } else {
-        noBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-azure-500/15 border-azure-500 text-azure-300';
-        yesBtn.className = 'py-2.5 px-3 rounded-lg border text-xs sm:text-sm font-bold transition bg-abyss-950 border-abyss-700 text-slate-400 hover:text-white';
-        uploadBox.classList.add('hidden');
-        clearSelectedFile();
-      }
-    }
-
-    function handleDragOver(e) {
-      e.preventDefault();
-      document.getElementById('dropZone').classList.add('border-azure-400', 'bg-azure-950/20');
-    }
-
-    function handleDragLeave(e) {
-      e.preventDefault();
-      document.getElementById('dropZone').classList.remove('border-azure-400', 'bg-azure-950/20');
-    }
-
-    function handleFileDrop(e) {
-      e.preventDefault();
-      document.getElementById('dropZone').classList.remove('border-azure-400', 'bg-azure-950/20');
-      const files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files.length > 0) {
-        processSelectedFile(files[0]);
-      }
-    }
-
-    function handleFileSelect(e) {
-      const files = e.target && e.target.files;
-      if (files && files.length > 0) {
-        processSelectedFile(files[0]);
-      }
-    }
-
-    function processSelectedFile(file) {
-      const maxBytes = 25 * 1024 * 1024;
-      if (file.size > maxBytes) {
-        showWebhookStatus('error', 'حجم الملف أكبر من 25MB، يرجى اختيار ملف أصغر.');
-        return;
-      }
-
-      selectedEvidenceFile = file;
-      const mb = (file.size / (1024 * 1024)).toFixed(2);
-      document.getElementById('selectedFileName').textContent = file.name;
-      document.getElementById('selectedFileSize').textContent = `${mb} MB`;
-
-      document.getElementById('uploadPrompt').classList.add('hidden');
-      const preview = document.getElementById('filePreviewBox');
-      preview.classList.remove('hidden');
-      preview.classList.add('flex');
-      hideWebhookStatus();
-    }
-
-    function clearSelectedFile(e) {
-      if (e) e.stopPropagation();
-      selectedEvidenceFile = null;
-      const input = document.getElementById('compFileInput');
-      if (input) input.value = '';
-      document.getElementById('uploadPrompt').classList.remove('hidden');
-      const preview = document.getElementById('filePreviewBox');
-      preview.classList.add('hidden');
-      preview.classList.remove('flex');
-    }
-
-    function showWebhookStatus(type, text) {
-      const box = document.getElementById('webhookStatusBox');
-      box.classList.remove(
-        'hidden',
-        'bg-emerald-950/70',
-        'border-emerald-500/40',
-        'text-emerald-300',
-        'bg-red-950/70',
-        'border-red-500/40',
-        'text-red-300'
-      );
-      if (type === 'success') {
-        box.classList.add('bg-emerald-950/70', 'border', 'border-emerald-500/40', 'text-emerald-300');
-      } else {
-        box.classList.add('bg-red-950/70', 'border', 'border-red-500/40', 'text-red-300');
-      }
-      box.textContent = text;
-    }
-
-    function hideWebhookStatus() {
-      const box = document.getElementById('webhookStatusBox');
-      if (box) box.classList.add('hidden');
-    }
+    document.getElementById('rules-container').innerHTML = laws
+      .map((rule, idx) => `<div class="rule-item"><strong>${idx + 1}.</strong> ${rule}</div>`)
+      .join('');
 
     async function submitComplaint(e) {
       e.preventDefault();
-      hideWebhookStatus();
+      const payload = {
+        reporter: document.getElementById('complaint-reporter').value.trim(),
+        target: document.getElementById('complaint-target').value.trim(),
+        proof: document.getElementById('complaint-proof').value.trim(),
+        details: document.getElementById('complaint-details').value.trim(),
+        discordId: currentUser ? currentUser.id : 'غير متوفر'
+      };
+      const webhookUrl = document.getElementById('complaint-webhook').value.trim();
 
-      const name = document.getElementById('compName').value.trim();
-      const reason = document.getElementById('compReason').value.trim();
-      const myId = document.getElementById('compMyId').value.trim();
-      const targetId = document.getElementById('compTargetId').value.trim();
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              embeds: [{
+                title: '📩 شكوى جديدة - LOW FIGHT',
+                color: 0x0ea5e9,
+                fields: [
+                  { name: 'مقدم الشكوى', value: payload.reporter, inline: true },
+                  { name: 'Discord ID', value: String(payload.discordId), inline: true },
+                  { name: 'المشتكى عليه', value: payload.target, inline: false },
+                  { name: 'التصوير', value: payload.proof, inline: false },
+                  { name: 'التفاصيل', value: payload.details, inline: false }
+                ]
+              }]
+            })
+          });
+          showToast('تم إرسال الشكوى إلى الديسكورد بنجاح');
+        } catch (_) {
+          showToast('تعذر الإرسال عبر Webhook، تحقق من الرابط');
+        }
+      } else {
+        showToast('تم تسجيل الشكوى محلياً');
+      }
+      e.target.reset();
+    }
 
-      if (!name || !reason || !myId || !targetId) {
-        showWebhookStatus('error', 'يرجى تعبئة جميع الحقول المطلوبة.');
+    // ==================== الإدارة العليا (عرض فقط للرتبة 1576547551467806730 والتحكم بالباسورد) ====================
+    function lockAdminControls() {
+      isAdminUnlocked = false;
+      document.getElementById('admin-extra-tools').style.display = 'none';
+      document.getElementById('admin-status-bar').textContent =
+        'وضع العرض فقط — أدخل كلمة المرور الصحيحة لتفعيل أزرار التحكم.';
+      renderFilteredMembers();
+    }
+
+    async function unlockAdminControls() {
+      const apiUrl = document.getElementById('bot-api-url').value.trim().replace(/\/+$/, '');
+      const enteredPass = document.getElementById('admin-pass-input').value;
+
+      if (apiUrl) localStorage.setItem('low_fight_bot_api', apiUrl);
+
+      if (enteredPass !== ADMIN_SECRET_PASS) {
+        lockAdminControls();
+        showToast('كلمة المرور غير صحيحة — يبقى الوضع عرض فقط');
         return;
       }
 
-      const submitBtn = document.getElementById('submitComplaintBtn');
-      const btnLabel = document.getElementById('submitBtnLabel');
-      submitBtn.disabled = true;
-      submitBtn.classList.add('opacity-70', 'cursor-wait');
-      btnLabel.textContent = 'جاري الإرسال...';
+      isAdminUnlocked = true;
+      document.getElementById('admin-extra-tools').style.display = 'block';
+      document.getElementById('admin-status-bar').textContent =
+        'تم تفعيل التحكم الكامل — يعرض فقط أصحاب الرتبة 1576547551467806730';
 
-      const clipStatus = hasClipEvidence
-        ? selectedEvidenceFile
-          ? `نعم (ملف مرفق: ${selectedEvidenceFile.name})`
-          : 'نعم'
-        : 'لا';
-
-      const payload = {
-        username: 'LOW FIGHT | الشكاوى',
-        embeds: [
-          {
-            title: '📩 شكوى جديدة - LOW FIGHT',
-            color: 959977,
-            fields: [
-              { name: 'اسمك', value: name, inline: true },
-              { name: 'ايديك', value: `\`${myId}\``, inline: true },
-              { name: 'ايدي المشتكي عليه', value: `\`${targetId}\``, inline: true },
-              { name: 'هل لديك تصوير', value: clipStatus, inline: false },
-              { name: 'سبب الشكوى', value: reason, inline: false }
-            ],
-            footer: { text: 'discord.gg/low' },
-            timestamp: new Date().toISOString()
-          }
-        ]
-      };
+      if (!apiUrl || apiUrl.includes('ضع_رابط_البوت')) {
+        adminMembers = [];
+        renderFilteredMembers();
+        showToast('أدخل رابط البوت الحقيقي لجلب الأعضاء من الديسكورد');
+        return;
+      }
 
       try {
-        let res;
-        if (selectedEvidenceFile) {
-          const formData = new FormData();
-          formData.append('payload_json', JSON.stringify(payload));
-          formData.append('files[0]', selectedEvidenceFile, selectedEvidenceFile.name);
-          res = await fetch(DISCORD_WEBHOOK_URL, {
-            method: 'POST',
-            body: formData
-          });
-        } else {
-          res = await fetch(DISCORD_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
+        const res = await fetch(`${apiUrl}/api/members`, {
+          headers: { 'x-admin-pass': enteredPass }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showToast(data.error || 'تعذر جلب الأعضاء من البوت');
+          return;
         }
 
-        if (!res.ok) {
-          throw new Error(`Status ${res.status}`);
-        }
+        // فلترة صارمة للأعضاء أصحاب الرتبة 1576547551467806730 فقط بدون أي إضافة وهمية
+        adminMembers = (Array.isArray(data.members) ? data.members : []).filter(
+          m => Array.isArray(m.roles) && m.roles.includes(TARGET_ROLE_ID)
+        );
 
-        showWebhookStatus('success', 'تم إرسال الشكوى إلى روم الديسكورد بنجاح.');
-        showToast('تم إرسال الشكوى ✓');
-        document.getElementById('complaintForm').reset();
-        setHasClip(true);
-        clearSelectedFile();
+        const roleSelect = document.getElementById('admin-role-select');
+        roleSelect.innerHTML = '<option value="">اختر رتبة للإعطاء / السحب</option>' +
+          (data.roles || []).map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+
+        renderFilteredMembers();
+        showToast(`تم جلب ${adminMembers.length} عضو يحملون الرتبة المطلوبة`);
       } catch (err) {
-        try {
-          if (selectedEvidenceFile) {
-            const fallbackForm = new FormData();
-            fallbackForm.append('payload_json', JSON.stringify(payload));
-            fallbackForm.append('files[0]', selectedEvidenceFile, selectedEvidenceFile.name);
-            await fetch(DISCORD_WEBHOOK_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              body: fallbackForm
-            });
-          } else {
-            await fetch(DISCORD_WEBHOOK_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-          }
-          showWebhookStatus('success', 'تم إرسال الشكوى إلى روم الديسكورد بنجاح.');
-          showToast('تم إرسال الشكوى ✓');
-          document.getElementById('complaintForm').reset();
-          setHasClip(true);
-          clearSelectedFile();
-        } catch (_) {
-          showWebhookStatus('error', 'حدث خطأ أثناء إرسال الشكوى، حاول مرة أخرى.');
-        }
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-70', 'cursor-wait');
-        btnLabel.textContent = 'إرسال الشكوى';
+        showToast('تعذر الاتصال بالبوت: ' + err.message);
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      initBlueCursor();
-      renderRules();
-      updateReactionUI();
+    function renderFilteredMembers() {
+      const container = document.getElementById('filtered-members-list');
+      if (!adminMembers.length) {
+        container.innerHTML =
+          '<p style="color:var(--muted);font-size:14px;">لا يوجد أعضاء معروضون حالياً (يتم جلب الأعضاء أصحاب الرتبة 1576547551467806730 فقط بعد إدخال الباسورد وربط البوت).</p>';
+        return;
+      }
+
+      container.innerHTML = adminMembers.map(member => {
+        const name = member.nickname || member.username;
+        return `
+          <div class="member-row">
+            <div class="member-info">
+              <img src="${member.avatar}" alt="${name}" />
+              <div>
+                <strong>${name}</strong>
+                <div style="font-size:12px;color:var(--muted);">ID: ${member.id}</div>
+              </div>
+            </div>
+
+            ${!isAdminUnlocked
+              ? `<span class="view-only-tag">عرض فقط — غير مسموح بالتحكم</span>`
+              : `
+                <div class="control-actions unlocked">
+                  <button class="btn btn-sm" onclick="giveSelectedRole('${member.id}')">+ رتبة</button>
+                  <button class="btn btn-sm btn-outline" onclick="removeSelectedRole('${member.id}')">- رتبة</button>
+                  <button class="btn btn-sm btn-warn" onclick="promptAndRun('${member.id}', 'timeout')">ميوت</button>
+                  <button class="btn btn-sm btn-outline" onclick="promptAndRun('${member.id}', 'dm')">رسالة</button>
+                  <button class="btn btn-sm btn-warn" onclick="promptAndRun('${member.id}', 'kick')">طرد</button>
+                  <button class="btn btn-sm btn-danger" onclick="promptAndRun('${member.id}', 'ban')">باند</button>
+                </div>
+              `
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function giveSelectedRole(userId) {
+      const roleId = document.getElementById('admin-role-select').value;
+      if (!roleId) return showToast('اختر رتبة أولاً');
+      runAdminAction('addRole', { userId, roleId });
+    }
+
+    function removeSelectedRole(userId) {
+      const roleId = document.getElementById('admin-role-select').value;
+      if (!roleId) return showToast('اختر رتبة أولاً');
+      runAdminAction('removeRole', { userId, roleId });
+    }
+
+    function promptAndRun(userId, type) {
+      if (type === 'dm') {
+        const message = prompt('اكتب الرسالة الخاصة للعضو:');
+        if (!message) return;
+        return runAdminAction('dm', { userId, message });
+      }
+      if (type === 'timeout') {
+        const durationMinutes = prompt('مدة التايم أوت بالدقائق:', '10');
+        if (!durationMinutes) return;
+        return runAdminAction('timeout', { userId, durationMinutes: Number(durationMinutes) });
+      }
+      const reason = prompt(type === 'ban' ? 'سبب الحظر (الباند):' : 'سبب الطرد:');
+      if (reason === null) return;
+      return runAdminAction(type, { userId, reason });
+    }
+
+    async function runAdminAction(type, extraData) {
+      if (!isAdminUnlocked) return showToast('أدخل كلمة المرور أولاً');
+      const apiUrl = document.getElementById('bot-api-url').value.trim().replace(/\/+$/, '');
+      const pass = document.getElementById('admin-pass-input').value;
+
+      try {
+        const res = await fetch(`${apiUrl}/api/action`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-pass': pass
+          },
+          body: JSON.stringify({ type, ...extraData })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('تم تنفيذ الأمر بنجاح');
+        } else {
+          showToast(data.error || 'فشل تنفيذ الأمر');
+        }
+      } catch (err) {
+        showToast('خطأ في الاتصال بالبوت: ' + err.message);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initReactions();
+      checkAuthOnStart();
+      renderFilteredMembers();
     });
   </script>
 </body>
