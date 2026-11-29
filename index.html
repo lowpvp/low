@@ -348,7 +348,6 @@
       font-size: 14px;
     }
 
-    /* حاسبة الحساسية والتصويب */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -429,7 +428,6 @@
       color: #e2e8f0;
     }
 
-    /* جداول ودليل السيرفر */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -469,7 +467,6 @@
       font-size: 13px;
     }
 
-    /* صفحة Owner */
     .owners-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -510,7 +507,6 @@
       margin-bottom: 10px;
     }
 
-    /* القوانين */
     .rules-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -647,7 +643,7 @@
       </div>
     </section>
 
-    <!-- 2. الأدوات والحساسية (بدون eDPI أو DPI + نصائح التصويب والارتداد) -->
+    <!-- 2. الأدوات والحساسية -->
     <section id="page-tools" class="page">
       <div class="grid-2">
         <div class="card">
@@ -949,7 +945,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // حاسبة حساسية اللعبة والتصويب (بدون eDPI أو DPI)
+    // حاسبة حساسية اللعبة والتصويب
     function calculateSens() {
       const sensInput = document.getElementById('sens-input');
       const style = document.getElementById('playstyle-select').value;
