@@ -836,21 +836,14 @@
             <textarea id="owner-q3-message" rows="5" placeholder="اكتب رسالتك للأونرية بوضوح..." required></textarea>
           </div>
 
-          <div class="form-grid" style="margin-top:14px;align-items:end;">
-            <div class="field-group">
-              <label for="owner-webhook-url">رابط Discord Webhook الخاص بالأونرية (اختياري)</label>
-              <input type="url" id="owner-webhook-url" placeholder="https://discord.com/api/webhooks/..." />
-            </div>
-
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="submit" class="btn">إرسال للأونر</button>
-              <button type="button" class="btn btn-outline" onclick="copyOwnerMessage()">نسخ الرسالة</button>
-            </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button type="submit" class="btn">إرسال للأونر</button>
+            <button type="button" class="btn btn-outline" onclick="copyOwnerMessage()">نسخ الرسالة</button>
           </div>
         </form>
 
         <div id="owner-preview-box" style="display:none;margin-top:18px;background:#050c1d;border:1px solid var(--border);border-radius:14px;padding:16px;">
-          <strong style="color:var(--blue-bright);display:block;margin-bottom:8px;">نص الرسالة المجهزة للأونرية:</strong>
+          <strong style="color:var(--blue-bright);display:block;margin-bottom:8px;">نص الرسالة المرسلة / المجهزة للأونرية:</strong>
           <pre id="owner-preview-text" style="white-space:pre-wrap;font-family:inherit;color:var(--text);font-size:14px;"></pre>
         </div>
       </div>
@@ -891,15 +884,8 @@
             <textarea id="complaint-details" rows="4" placeholder="اشرح تفاصيل المخالفة بدقة..." required></textarea>
           </div>
 
-          <div class="form-grid" style="margin-top:14px;align-items:end;">
-            <div class="field-group">
-              <label for="complaint-webhook">رابط Discord Webhook (اختياري)</label>
-              <input type="url" id="complaint-webhook" placeholder="https://discord.com/api/webhooks/..." />
-            </div>
-
-            <div>
-              <button type="submit" class="btn">إرسال الشكوى</button>
-            </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn">إرسال الشكوى</button>
           </div>
         </form>
       </div>
@@ -907,6 +893,8 @@
   </main>
 
   <script>
+    const OWNER_WEBHOOK_URL = 'https://canary.discord.com/api/webhooks/1576554945379827946/GLq75QY-2q_jE0V4ZBDG5lpsU0LACLHnBGDi8Z5CRbIDJ1DLxZtjHhl0uOKYBfbiAKzf';
+
     function showToast(message) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -1004,7 +992,7 @@
       .map((rule, idx) => `<div class="rule-item"><strong>${idx + 1}.</strong> ${rule}</div>`)
       .join('');
 
-    // التواصل مع الأونر (الأسئلة الثلاثة)
+    // التواصل مع الأونر (الأسئلة الثلاثة) عبر الويب هوك المثبت
     function formatOwnerMessage() {
       const discordUser = document.getElementById('owner-q1-discord').value.trim();
       const senderName = document.getElementById('owner-q2-name').value.trim();
@@ -1027,88 +1015,46 @@
       const discordUser = document.getElementById('owner-q1-discord').value.trim();
       const senderName = document.getElementById('owner-q2-name').value.trim();
       const msgText = document.getElementById('owner-q3-message').value.trim();
-      const webhookUrl = document.getElementById('owner-webhook-url').value.trim();
 
       const previewBox = document.getElementById('owner-preview-box');
       const previewText = document.getElementById('owner-preview-text');
       previewText.textContent = formatOwnerMessage();
       previewBox.style.display = 'block';
 
-      if (webhookUrl) {
-        try {
-          const res = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              embeds: [{
-                title: '👑 تواصل جديد مع الأونر — LOW FIGHT',
-                color: 0x38bdf8,
-                fields: [
-                  { name: '1. يوزر الديسكورد', value: discordUser, inline: true },
-                  { name: '2. الاسم', value: senderName, inline: true },
-                  { name: '3. الكلام للأونرية', value: msgText, inline: false }
-                ],
-                timestamp: new Date().toISOString()
-              }]
-            })
-          });
+      try {
+        const res = await fetch(OWNER_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            embeds: [{
+              title: '👑 تواصل جديد مع الأونر — LOW FIGHT',
+              color: 0x38bdf8,
+              fields: [
+                { name: '1. يوزر الديسكورد', value: discordUser, inline: true },
+                { name: '2. الاسم', value: senderName, inline: true },
+                { name: '3. الكلام للأونرية', value: msgText, inline: false }
+              ],
+              timestamp: new Date().toISOString()
+            }]
+          })
+        });
 
-          if (res.ok) {
-            showToast('تم إرسال رسالتك إلى الأونرية بنجاح');
-            document.getElementById('owner-contact-form').reset();
-          } else {
-            showToast('تعذر الإرسال للويب هوك، لكن الرسالة ظاهرة في المعاينة');
-          }
-        } catch (_) {
-          showToast('تعذر الاتصال بالويب هوك، تأكد من الرابط');
+        if (res.ok) {
+          showToast('تم إرسال رسالتك إلى روم الأونرية بنجاح');
+          document.getElementById('owner-contact-form').reset();
+        } else {
+          showToast('تعذر الإرسال إلى الديسكورد، تحقق من حالة الويب هوك');
         }
-      } else {
-        showToast('تم تجهيز رسالتك للأونرية بنجاح');
+      } catch (_) {
+        showToast('تعذر الاتصال بالويب هوك، حاول مرة أخرى');
       }
     }
 
     // تقديم شكوى
-    async function submitComplaint(e) {
+    function submitComplaint(e) {
       e.preventDefault();
-      const reporter = document.getElementById('complaint-reporter').value.trim();
-      const target = document.getElementById('complaint-target').value.trim();
-      const proof = document.getElementById('complaint-proof').value.trim();
-      const details = document.getElementById('complaint-details').value.trim();
-      const webhookUrl = document.getElementById('complaint-webhook').value.trim();
-
-      if (webhookUrl) {
-        try {
-          const res = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              embeds: [{
-                title: '📩 شكوى جديدة — LOW FIGHT',
-                color: 0x0ea5e9,
-                fields: [
-                  { name: 'مقدم الشكوى', value: reporter, inline: true },
-                  { name: 'المشتكى عليه', value: target, inline: true },
-                  { name: 'رابط التصوير', value: proof, inline: false },
-                  { name: 'التفاصيل', value: details, inline: false }
-                ],
-                timestamp: new Date().toISOString()
-              }]
-            })
-          });
-
-          if (res.ok) {
-            showToast('تم إرسال الشكوى بنجاح');
-            e.target.reset();
-          } else {
-            showToast('تعذر إرسال الشكوى عبر Webhook');
-          }
-        } catch (_) {
-          showToast('تعذر الاتصال بالويب هوك، تأكد من الرابط');
-        }
-      } else {
-        showToast('تم تسجيل الشكوى بنجاح');
-        e.target.reset();
-      }
+      showToast('تم تسجيل الشكوى بنجاح');
+      e.target.reset();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
