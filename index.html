@@ -23,7 +23,8 @@
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       min-height: 100vh;
       overflow-x: hidden;
@@ -47,10 +48,15 @@
     select,
     textarea,
     summary {
-      cursor: pointer;
       pointer-events: auto;
       position: relative;
       z-index: 2;
+    }
+
+    button,
+    a,
+    summary {
+      cursor: pointer;
     }
 
     input,
@@ -63,7 +69,7 @@
       position: sticky;
       top: 0;
       z-index: 500;
-      background: rgba(4, 9, 22, 0.94);
+      background: rgba(4, 9, 22, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
@@ -196,7 +202,8 @@
       margin-bottom: 12px;
     }
 
-    h1, h2 {
+    h1,
+    h2 {
       color: var(--blue-bright);
       margin-bottom: 10px;
     }
@@ -341,7 +348,7 @@
       font-size: 14px;
     }
 
-    /* حاسبة الحساسية و eDPI */
+    /* حاسبة الحساسية والتصويب */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -401,7 +408,7 @@
     }
 
     .metric-val {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--blue-bright);
     }
@@ -614,7 +621,7 @@
             </div>
             <div class="ready-step">
               <strong>03 — ضبط الحساسية</strong>
-              حساب eDPI وضبط حساسية الماوس عبر حاسبة الحساسية قبل المواجهات.
+              ضبط حساسية اللعبة عبر حاسبة الحساسية قبل المواجهات.
             </div>
             <div class="ready-step">
               <strong>04 — لعب نظيف</strong>
@@ -640,21 +647,16 @@
       </div>
     </section>
 
-    <!-- 2. الأدوات والحساسية (DPI + حساسية اللعبة + eDPI + نصائح التصويب والارتداد) -->
+    <!-- 2. الأدوات والحساسية (بدون eDPI أو DPI + نصائح التصويب والارتداد) -->
     <section id="page-tools" class="page">
       <div class="grid-2">
         <div class="card">
-          <h2>🎯 حاسبة حساسية الماوس و eDPI</h2>
+          <h2>🎯 حاسبة حساسية اللعبة والتصويب</h2>
           <p class="lead" style="margin-bottom:14px;">
-            أدخل <strong>DPI الماوس</strong> الحالي وحساسيتك داخل اللعبة لحساب <strong>eDPI</strong> تلقائياً والحصول على تقدير سريع يناسب أسلوب لعبك.
+            أدخل حساسيتك الحالية داخل اللعبة واختر أسلوب المواجهة المفضل لمعرفة تصنيف الحساسية وتعديلها بسهولة.
           </p>
 
           <div class="form-grid">
-            <div class="field-group">
-              <label for="dpi-input">DPI الماوس الحالي</label>
-              <input type="number" id="dpi-input" value="800" min="100" max="32000" step="50" oninput="calculateSens()" />
-            </div>
-
             <div class="field-group">
               <label for="sens-input">حساسية اللعبة الحالية</label>
               <input type="number" id="sens-input" value="5.0" min="0.1" max="100" step="0.1" oninput="calculateSens()" />
@@ -671,14 +673,14 @@
           </div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="calculateSens()">تحديث الحساب</button>
+            <button type="button" class="btn btn-sm" onclick="calculateSens()">تحديث التقييم</button>
             <button type="button" class="btn btn-sm btn-outline" onclick="resetSensCalc()">إعادة ضبط</button>
           </div>
 
           <div class="calc-result-box">
             <div class="metric-card">
-              <div class="metric-label">قيمة eDPI الحالية</div>
-              <div class="metric-val" id="edpi-output">4000</div>
+              <div class="metric-label">الحساسية الحالية</div>
+              <div class="metric-val" id="sens-output">5.0</div>
             </div>
             <div class="metric-card">
               <div class="metric-label">تصنيف الحساسية</div>
@@ -700,7 +702,7 @@
             <li><strong>ثبات الجلوس والتغطية:</strong> استفد من السواتر وتغيير وضعية الوقوف/الجلوس بذكاء لتقليل انكشافك أثناء التصويب.</li>
             <li><strong>التحكم بالضغط بدلاً من الرش العشوائي:</strong> اضغط بتحكم على الزناد في المسافات المتوسطة لتفادي ارتفاع الارتداد وفقدان الدقة.</li>
             <li><strong>سحب الماوس عكس الارتداد بهدوء:</strong> حرك الماوس للأسفل بسلاسة أثناء إطلاق النار دون شد مفاجئ يخرج المؤشر عن الهدف.</li>
-            <li><strong>توحيد إعدادات الماوس:</strong> ثبّت DPI واحد على الماوس وحافظ على حساسية ويندوز قياسية لتبني ذاكرة عضلية ثابتة.</li>
+            <li><strong>تثبيت الحساسية للتعود:</strong> تجنب تغيير الحساسية باستمرار حتى تترسخ سرعة استجابتك في المواجهات.</li>
             <li><strong>اختيار الزاوية قبل فتح الفايت:</strong> ضع مؤشرك مسبقاً على مستوى حركة الخصم المتوقع قبل الخروج من التغطية.</li>
           </ul>
         </div>
@@ -947,30 +949,29 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // حاسبة الحساسية و eDPI
+    // حاسبة حساسية اللعبة والتصويب (بدون eDPI أو DPI)
     function calculateSens() {
-      const dpi = parseFloat(document.getElementById('dpi-input').value) || 0;
-      const sens = parseFloat(document.getElementById('sens-input').value) || 0;
+      const sensInput = document.getElementById('sens-input');
       const style = document.getElementById('playstyle-select').value;
+      const sens = Math.max(0, parseFloat(sensInput.value) || 0);
 
-      const edpi = Math.round(dpi * sens);
-      document.getElementById('edpi-output').textContent = edpi.toLocaleString('en-US');
+      document.getElementById('sens-output').textContent = sens.toFixed(1);
 
       let category = 'متوسطة / متوازنة';
       let note = 'مناسبة للتحكم والدقة معاً؛ جرّبها في مواجهة قصيرة واضبطها حسب راحتك.';
 
-      if (edpi < 2500) {
+      if (sens < 3.5) {
         category = 'منخفضة (دقة عالية)';
-        note = 'تمنح ثباتاً عالياً في التصويب والمسافات المتوسطة، وتحتاج مساحة حركة أكبر للماوس.';
-      } else if (edpi > 6500) {
+        note = 'تمنح ثباتاً جيداً في التصويب والمسافات المتوسطة وتقلل الاهتزاز المفاجئ.';
+      } else if (sens > 7.5) {
         category = 'عالية (سرعة حركة)';
-        note = 'تساعد على الدوران السريع والالتفاف في المسافات القريبة، وتحتاج تحكماً دقيقاً لتفادي الاهتزاز.';
+        note = 'تساعد على الدوران السريع والالتفاف في المواجهات القريبة، وتحتاج هدوءاً في التحكم.';
       }
 
       if (style === 'close') {
-        note += ' — أسلوب القريب يفضّل سرعة كافية للالتفاف دون فقدان السيطرة.';
+        note += ' — أسلوب القريب يفضّل سرعة مناسبة للالتفاف دون فقدان الثبات.';
       } else if (style === 'precision') {
-        note += ' — أسلوب الدقة يفضّل ثبات المؤشر عند تتبع الأهداف.';
+        note += ' — أسلوب الدقة يفضّل حركة سلسة عند تتبع الأهداف.';
       }
 
       document.getElementById('sens-category').textContent = category;
@@ -978,8 +979,7 @@
     }
 
     function resetSensCalc() {
-      document.getElementById('dpi-input').value = 800;
-      document.getElementById('sens-input').value = 5.0;
+      document.getElementById('sens-input').value = '5.0';
       document.getElementById('playstyle-select').value = 'balanced';
       calculateSens();
       showToast('تمت إعادة ضبط الحاسبة إلى القيم الافتراضية');
