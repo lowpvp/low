@@ -65,6 +65,11 @@
       cursor: text;
     }
 
+    input[type="file"] {
+      cursor: pointer;
+      padding: 9px 12px;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -361,6 +366,12 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--blue-bright);
+    }
+
+    .file-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     input,
@@ -773,8 +784,8 @@
           <p>الحد الأقصى للتيم داخل الفايت هو 4 لاعبين فقط ولا يُسمح بالتحالف بين فرق مختلفة.</p>
         </details>
         <details>
-          <summary>هل التصوير مطلوب عند تقديم شكوى؟</summary>
-          <p>نعم، يجب إرفاق رابط مقطع تصوير واضح يثبت المخالفة عند تقديم أي شكوى للإدارة.</p>
+          <summary>هل فيديو الشكوى يُرفع من الملف مباشرة؟</summary>
+          <p>نعم، يمكنك اختيار ملف الفيديو مباشرة من جهازك داخل نموذج الشكاوى.</p>
         </details>
       </div>
     </section>
@@ -874,8 +885,9 @@
             </div>
 
             <div class="field-group">
-              <label for="complaint-proof">رابط مقطع التصوير</label>
-              <input type="text" id="complaint-proof" placeholder="ضع رابط مقطع التصوير (مطلوب)" required />
+              <label for="complaint-video">اختر ملف الفيديو من جهازك</label>
+              <input type="file" id="complaint-video" accept="video/*" onchange="handleVideoSelect()" required />
+              <div id="complaint-video-info" class="file-meta">لم يتم اختيار ملف فيديو بعد</div>
             </div>
           </div>
 
@@ -992,7 +1004,7 @@
       .map((rule, idx) => `<div class="rule-item"><strong>${idx + 1}.</strong> ${rule}</div>`)
       .join('');
 
-    // التواصل مع الأونر (الأسئلة الثلاثة) عبر الويب هوك المثبت
+    // التواصل مع الأونر (الأسئلة الثلاثة)
     function formatOwnerMessage() {
       const discordUser = document.getElementById('owner-q1-discord').value.trim();
       const senderName = document.getElementById('owner-q2-name').value.trim();
@@ -1040,7 +1052,7 @@
         });
 
         if (res.ok) {
-          showToast('تم إرسال رسالتك إلى روم الأونرية بنجاح');
+          showToast('تم إرسال رسالتك إلى الأونرية بنجاح');
           document.getElementById('owner-contact-form').reset();
         } else {
           showToast('تعذر الإرسال إلى الديسكورد، تحقق من حالة الويب هوك');
@@ -1050,11 +1062,92 @@
       }
     }
 
-    // تقديم شكوى
-    function submitComplaint(e) {
+    // اختيار ملف فيديو للشكوى
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      return (bytes / Math.pow(1024, i)).toFixed(2) + ' ' + sizes[i];
+    }
+
+    function handleVideoSelect() {
+      const input = document.getElementById('complaint-video');
+      const info = document.getElementById('complaint-video-info');
+      const file = input.files && input.files[0];
+
+      if (!file) {
+        info.textContent = 'لم يتم اختيار ملف فيديو بعد';
+        return;
+      }
+
+      if (!file.type.startsWith('video/')) {
+        input.value = '';
+        info.textContent = 'يرجى اختيار ملف فيديو صالح فقط';
+        showToast('الملف المختار ليس فيديو');
+        return;
+      }
+
+      info.textContent = `الملف المختار: ${file.name} (${formatBytes(file.size)})`;
+    }
+
+    async function submitComplaint(e) {
       e.preventDefault();
-      showToast('تم تسجيل الشكوى بنجاح');
-      e.target.reset();
+      const reporter = document.getElementById('complaint-reporter').value.trim();
+      const target = document.getElementById('complaint-target').value.trim();
+      const details = document.getElementById('complaint-details').value.trim();
+      const videoInput = document.getElementById('complaint-video');
+      const videoFile = videoInput.files && videoInput.files[0];
+
+      if (!videoFile) {
+        showToast('يرجى اختيار ملف الفيديو من جهازك أولاً');
+        return;
+      }
+
+      const embedPayload = JSON.stringify({
+        embeds: [{
+          title: '📩 شكوى جديدة مع فيديو — LOW FIGHT',
+          color: 0x0ea5e9,
+          fields: [
+            { name: 'مقدم الشكوى', value: reporter, inline: true },
+            { name: 'المشتكى عليه', value: target, inline: true },
+            { name: 'ملف الفيديو', value: `${videoFile.name} (${formatBytes(videoFile.size)})`, inline: false },
+            { name: 'تفاصيل المخالفة', value: details, inline: false }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      });
+
+      const formData = new FormData();
+      formData.append('payload_json', embedPayload);
+      formData.append('file', videoFile, videoFile.name);
+
+      try {
+        const res = await fetch(OWNER_WEBHOOK_URL, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (res.ok) {
+          showToast('تم إرسال الشكوى والفيديو بنجاح');
+          e.target.reset();
+          document.getElementById('complaint-video-info').textContent = 'لم يتم اختيار ملف فيديو بعد';
+        } else {
+          const textRes = await fetch(OWNER_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: embedPayload
+          });
+          if (textRes.ok) {
+            showToast('تم إرسال تفاصيل الشكوى (حجم الفيديو كبير للرفع المباشر)');
+            e.target.reset();
+            document.getElementById('complaint-video-info').textContent = 'لم يتم اختيار ملف فيديو بعد';
+          } else {
+            showToast('تعذر إرسال الشكوى حالياً');
+          }
+        }
+      } catch (_) {
+        showToast('تعذر الاتصال بالخادم، حاول مرة أخرى');
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
